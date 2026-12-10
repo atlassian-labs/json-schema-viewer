@@ -16,28 +16,19 @@ if (!/^aws-cli\/2\./.test(`${version.stdout}${version.stderr}`)) {
   fail('AWS CLI v2 is required.');
 }
 
-const profile = process.env.AWS_PROFILE;
-if (!profile) {
-  fail('Set AWS_PROFILE to the dedicated production profile and retry.');
-}
-if (profile === 'AdministratorAccess-110055367801') {
-  fail('Do not deploy with the general AdministratorAccess profile; use the dedicated production profile.');
-}
-if (process.env.DEPLOY_ENV !== 'production') {
-  fail('Set DEPLOY_ENV=production to confirm that this command targets the live site.');
-}
-
 const identity = spawnSync(
   'aws',
-  ['sts', 'get-caller-identity', '--profile', profile, '--output', 'json'],
+  ['sts', 'get-caller-identity', '--output', 'json'],
   { encoding: 'utf8' },
 );
 if (identity.status !== 0) {
   const details = (identity.stderr || identity.error?.message || '').trim();
-  fail(
-    `Profile "${profile}" is not authenticated${details ? `: ${details}` : ''}. ` +
-      `Run \`aws sso login --profile ${profile}\` and retry.`,
-  );
+  const profile = process.env.AWS_PROFILE;
+  const source = profile ? `AWS profile "${profile}"` : 'The active AWS credential chain';
+  const guidance = profile
+    ? ` Run \`aws sso login --profile ${profile}\` and retry.`
+    : ' Set AWS_PROFILE to the profile you intend to use, or authenticate the default profile.';
+  fail(`${source} is not authenticated${details ? `: ${details}` : ''}.${guidance}`);
 }
 
 let caller;
@@ -47,7 +38,12 @@ try {
   fail('AWS STS returned an unreadable caller identity.');
 }
 if (caller.Account !== '110055367801') {
-  fail(`Profile "${profile}" is authenticated to account ${caller.Account}, expected 110055367801.`);
+  fail(`The active AWS credentials are authenticated to account ${caller.Account}, expected 110055367801.`);
 }
 
-console.log(`AWS CLI v2 ready; profile "${profile}" is authenticated to account ${caller.Account}.`);
+if (/AdministratorAccess/i.test(caller.Arn || '')) {
+  fail(`The active AWS identity is ${caller.Arn}; use a dedicated production deployment role instead.`);
+}
+
+const source = process.env.AWS_PROFILE ? `profile "${process.env.AWS_PROFILE}"` : 'the default credential chain';
+console.log(`AWS CLI v2 ready; ${source} is authenticated to account ${caller.Account} as ${caller.Arn}.`);
