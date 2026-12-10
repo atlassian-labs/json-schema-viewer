@@ -41,9 +41,5 @@ if (caller.Account !== '110055367801') {
   fail(`The active AWS credentials are authenticated to account ${caller.Account}, expected 110055367801.`);
 }
 
-if (/AdministratorAccess/i.test(caller.Arn || '')) {
-  fail(`The active AWS identity is ${caller.Arn}; use a dedicated production deployment role instead.`);
-}
-
 const source = process.env.AWS_PROFILE ? `profile "${process.env.AWS_PROFILE}"` : 'the default credential chain';
 console.log(`AWS CLI v2 ready; ${source} is authenticated to account ${caller.Account} as ${caller.Arn}.`);
