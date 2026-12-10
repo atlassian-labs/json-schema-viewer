@@ -12,3 +12,6 @@ node_modules
 
 # Editors
 .idea
+
+# Local Codex worktrees
+.Codex/worktrees/
