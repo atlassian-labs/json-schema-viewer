@@ -151,6 +151,10 @@ describe('LoadSchema branch coverage', () => {
     await waitFor(() => expect(screen.getByText('First')).toBeInTheDocument());
     screen.getByRole('button', { name: 'Change schema' }).click();
     await waitFor(() => expect(screen.getByText('Second')).toBeInTheDocument());
-    expect((global as any).fetch).toHaveBeenCalledWith(secondUrl);
+    expect((global as any).fetch).toHaveBeenCalledWith(secondUrl, expect.objectContaining({
+      credentials: 'omit',
+      redirect: 'follow',
+      signal: expect.any(AbortSignal),
+    }));
   });
 });

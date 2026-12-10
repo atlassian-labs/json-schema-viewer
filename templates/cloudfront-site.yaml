@@ -49,6 +49,16 @@ Resources:
             Resource: !Sub '${S3BucketRootArn}/*'
             Principal:
               CanonicalUser: !GetAtt CloudFrontOriginAccessIdentity.S3CanonicalUserId
+          - Sid: DenyInsecureTransport
+            Effect: Deny
+            Action: s3:*
+            Resource:
+              - !Sub '${S3BucketRootArn}'
+              - !Sub '${S3BucketRootArn}/*'
+            Principal: '*'
+            Condition:
+              Bool:
+                aws:SecureTransport: false
 
   LambdaEdgeFunction:
     DeletionPolicy: Retain
@@ -58,7 +68,7 @@ Resources:
       Handler: index.handler
       Role: !GetAtt LambdaEdgeFunctionRole.Arn
       CodeUri: ../s-headers.zip
-      Runtime: 'nodejs12.x'
+      Runtime: 'nodejs22.x'
       Timeout: 25
 
   Lambdaversion:
@@ -138,7 +148,7 @@ Resources:
         PriceClass: 'PriceClass_All'
         ViewerCertificate:
           AcmCertificateArn: !Ref 'CertificateArn'
-          MinimumProtocolVersion: 'TLSv1.1_2016'
+          MinimumProtocolVersion: 'TLSv1.2_2021'
           SslSupportMethod: 'sni-only'
       Tags:
         - Key: Solution

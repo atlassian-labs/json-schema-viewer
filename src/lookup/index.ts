@@ -1,5 +1,4 @@
 import { JsonSchema, JsonSchema1 } from '../schema';
-import { get as pointerGet } from 'jsonpointer';
 
 export function getSchemaFromReference(reference: string, lookup: Lookup): JsonSchema | undefined {
   return getSchemaFromResult(loadReference(reference, lookup));
@@ -56,29 +55,33 @@ export class InternalLookup implements Lookup {
       return { schema };
     }
 
-    const ref = schema.$ref;
-    if (!ref.startsWith('#')) {
+    let current: JsonSchema = schema;
+    let baseReference: string | undefined;
+    const visited = new Set<string>();
+    for (let hop = 0; hop < 100; hop += 1) {
+      if (typeof current === 'boolean' || current.$ref === undefined) {
+        return { schema: current, baseReference };
+      }
+      const ref = current.$ref;
+      if (!ref.startsWith('#') || (ref !== '#' && !ref.startsWith('#/')) || visited.has(ref)) {
       // This class does not support non-internal references
-      return undefined;
+        return undefined;
+      }
+      visited.add(ref);
+      baseReference = ref;
+      const pointer = ref.slice(1);
+      let result: unknown = this.schema;
+      if (pointer !== '') {
+        for (const encodedPart of pointer.slice(1).split('/')) {
+          const part = encodedPart.replace(/~1/g, '/').replace(/~0/g, '~');
+          if (result === null || (typeof result !== 'object' && typeof result !== 'string') ||
+            !Object.prototype.hasOwnProperty.call(result, part)) return undefined;
+          result = (result as Record<string, unknown>)[part];
+        }
+      }
+      if (typeof result !== 'boolean' && (result === null || typeof result !== 'object' || Array.isArray(result))) return undefined;
+      current = result as JsonSchema;
     }
-
-    const result = pointerGet(this.schema, ref.slice(1));
-
-    if (result === undefined) {
-      return undefined;
-    }
-
-    // TODO add in a type check on the result to ensure that it is of the right type
-
-    const subResult = this.getSchema(result);
-
-    if (subResult === undefined) {
-      return undefined;
-    }
-
-    return {
-      schema: subResult.schema,
-      baseReference: subResult.baseReference || ref
-    };
+    return undefined;
   }
 }

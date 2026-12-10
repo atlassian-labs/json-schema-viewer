@@ -90,6 +90,11 @@ Resources:
         ServerSideEncryptionConfiguration:
           - ServerSideEncryptionByDefault:
               SSEAlgorithm: AES256
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        IgnorePublicAcls: true
+        BlockPublicPolicy: true
+        RestrictPublicBuckets: true
       LoggingConfiguration:
         DestinationBucketName: !Ref 'S3BucketLogs'
         LogFilePrefix: 'origin/'
@@ -102,7 +107,7 @@ Resources:
     Properties:
       ContentUri: ../witch.zip
       CompatibleRuntimes:
-        - nodejs12.x
+        - nodejs22.x
 
   CopyRole:
     Type: "AWS::IAM::Role"
@@ -126,7 +131,6 @@ Resources:
             - s3:GetObject
             - s3:ListBucket
             - s3:PutObject
-            - s3:PutObjectAcl
             Resource:
               - !Sub
                 - arn:aws:s3:::${TargetBucket}/*
@@ -147,7 +151,7 @@ Resources:
       Layers:
         - !Ref CopyLayerVersion
       Role: !GetAtt CopyRole.Arn
-      Runtime: nodejs12.x
+      Runtime: nodejs22.x
       Timeout: 300
 
 Outputs:

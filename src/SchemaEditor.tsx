@@ -1,8 +1,13 @@
 import React, { useEffect } from 'react';
 import { JsonSchema } from './schema';
-import Editor, { OnValidate, useMonaco } from '@monaco-editor/react';
+import Editor, { loader, OnValidate, useMonaco } from '@monaco-editor/react';
 import type { editor, IRange } from 'monaco-editor/editor';
 import { ScrollType } from './monaco-helpers';
+import * as monaco from 'monaco-editor/editor/editor.api';
+import { jsonDefaults } from 'monaco-editor/language/json/monaco.contribution';
+
+// Use the locally locked Monaco build and its Webpack-emitted JSON/editor workers.
+loader?.config({ monaco });
 
 export type SchemaEditorProps = {
   initialContent: unknown;
@@ -25,7 +30,8 @@ export const SchemaEditor: React.FC<SchemaEditorProps> = (props) => {
   const monaco = useMonaco();
 
   useEffect(() => {
-    monaco?.languages.json.jsonDefaults.setDiagnosticsOptions({
+    if (!monaco) return;
+    jsonDefaults.setDiagnosticsOptions({
       validate: true,
       allowComments: true,
       schemas: [

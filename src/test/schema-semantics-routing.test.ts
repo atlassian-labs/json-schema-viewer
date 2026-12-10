@@ -8,7 +8,7 @@ describe('route path helpers', () => {
       '/view/schema/%23%2Fproperties%2Fa%20b/%23%2Fdefinitions%2Fx'
     );
     expect(linkToRoot(['view'], 'https://example.test/schema?a=1&b=2')).toBe(
-      '/view/%23?url=https%3A%2F%2Fexample.test%2Fschema%3Fa%3D1%26b%3D2'
+      '/view/%23#schema-url=https%3A%2F%2Fexample.test%2Fschema%3Fa%3D1%26b%3D2'
     );
   });
 
@@ -20,7 +20,7 @@ describe('route path helpers', () => {
       '/view/%23?url=https%3A%2F%2Fexample.test%2Fschema.json'
     );
     expect(externalLinkTo([], 'https://example.test/schema.json?x=1#part')).toBe(
-      '/%23part?url=https%3A%2F%2Fexample.test%2Fschema.json%3Fx%3D1'
+      '/%23part#schema-url=https%3A%2F%2Fexample.test%2Fschema.json%3Fx%3D1'
     );
     expect(externalLinkTo([], 'not a URL')).toBeNull();
   });

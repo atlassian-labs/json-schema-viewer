@@ -3,13 +3,26 @@ export type PathElement = {
   reference: string;
 };
 
+export function shouldUseFragmentForSchemaUrl(value: string): boolean {
+  try {
+    const url = new URL(value);
+    return url.search.length > 0 || url.username.length > 0 || url.password.length > 0 ||
+      ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname);
+  } catch {
+    return false;
+  }
+}
+
 export function linkTo(basePathSegments: Array<string>, references: Array<string>): string {
   const firstSection = basePathSegments.length === 0 ? '/' : '/' + basePathSegments.join('/') + '/';
   return firstSection + references.map(ref => encodeURIComponent(ref)).join('/');
 }
 
 function linkToComponentInUrl(basePathSegments: Array<string>, component: string, url: string): string {
-  return `${linkTo(basePathSegments, [component])}?url=${encodeURIComponent(url)}`;
+  const path = linkTo(basePathSegments, [component]);
+  return shouldUseFragmentForSchemaUrl(url)
+    ? `${path}#schema-url=${encodeURIComponent(url)}`
+    : `${path}?url=${encodeURIComponent(url)}`;
 }
 
 export function linkToRoot(basePathSegments: Array<string>, url: string): string {

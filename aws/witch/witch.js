@@ -1,9 +1,9 @@
-const aws = require("aws-sdk");
 const fs = require("fs");
 const path = require("path");
 const mime = require("mime-types");
+const { PutObjectCommand, S3Client } = require("@aws-sdk/client-s3");
 
-const s3 = new aws.S3();
+const s3 = new S3Client({});
 
 const SUCCESS = "SUCCESS";
 const FAILED = "FAILED";
@@ -20,13 +20,13 @@ exports.staticHandler = function(event, context) {
 
         console.log(`${file} -> ${fileType}`);
 
-        return s3.upload({
+        return s3.send(new PutObjectCommand({
             Body: fs.createReadStream(file),
             Bucket: BUCKET,
+            ContentLength: fs.statSync(file).size,
             ContentType: fileType,
-            Key: file,
-            ACL: "private",
-        }).promise();
+            Key: file.replace(/\\/g, "/").replace(/^\.\//, ""),
+        }));
     })).then((msg) => {
         respond(event, context, SUCCESS, {});
     }).catch(err => {
@@ -65,17 +65,25 @@ function respond(event, context, responseStatus, responseData, physicalResourceI
     console.log("Response body:\n", responseBody);
 
     var https = require("https");
-    var url = require("url");
-
-    var parsedUrl = url.parse(event.ResponseURL);
+    var parsedUrl;
+    try {
+        parsedUrl = new URL(event.ResponseURL);
+        if (parsedUrl.protocol !== "https:" || parsedUrl.username || parsedUrl.password || parsedUrl.port && parsedUrl.port !== "443") {
+            throw new Error("Invalid CloudFormation response URL");
+        }
+    } catch (error) {
+        console.error("Invalid CloudFormation response URL");
+        context.done(error);
+        return;
+    }
     var options = {
         hostname: parsedUrl.hostname,
         port: 443,
-        path: parsedUrl.path,
+        path: parsedUrl.pathname + parsedUrl.search,
         method: "PUT",
         headers: {
             "content-type": "",
-            "content-length": responseBody.length
+            "content-length": Buffer.byteLength(responseBody)
         }
     };
 
@@ -85,8 +93,9 @@ function respond(event, context, responseStatus, responseData, physicalResourceI
         context.done();
     });
 
+    request.setTimeout(10000, function() { request.destroy(new Error("CloudFormation response timed out")); });
     request.on("error", function(error) {
-        console.log("send(..) failed executing https.request(..): " + error);
+        console.error("Could not send CloudFormation response", error.message);
         context.done();
     });
 

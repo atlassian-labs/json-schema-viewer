@@ -4,6 +4,8 @@ const config = {
     '\\.[jt]sx?$': 'babel-jest',
   },
   moduleNameMapper: {
+    '^monaco-editor/editor/editor.api$': '<rootDir>/src/test/monaco-runtime-mock.js',
+    '^monaco-editor/language/json/monaco.contribution$': '<rootDir>/src/test/monaco-runtime-mock.js',
     '\\.(css|less|scss|sass)$': '<rootDir>/src/test/style-mock.js',
   },
   testPathIgnorePatterns: ['<rootDir>/e2e/'],

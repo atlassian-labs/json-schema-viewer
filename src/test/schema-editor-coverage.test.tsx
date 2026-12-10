@@ -2,7 +2,7 @@ import React from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 
-const mockSetDiagnosticsOptions = jest.fn();
+const mockSetDiagnosticsOptions = require('monaco-editor/language/json/monaco.contribution').jsonDefaults.setDiagnosticsOptions;
 const mockSetSelection = jest.fn();
 const mockRevealRangeAtTop = jest.fn();
 const mockGetEditors = jest.fn(() => [
@@ -33,7 +33,6 @@ jest.mock('@monaco-editor/react', () => ({
 jest.mock('../monaco-helpers', () => ({
   ScrollType: { Smooth: 'smooth' },
 }));
-
 import { SchemaEditor } from '../SchemaEditor';
 
 const schema = { type: 'object', properties: { name: { type: 'string' } } } as any;

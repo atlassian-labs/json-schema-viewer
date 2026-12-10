@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import styled from 'styled-components';
 import { useLocation } from 'react-router-dom';
 import { getSchemaFromReference, InternalLookup, Lookup } from './lookup';
@@ -8,11 +8,12 @@ import { SchemaExplorer } from './SchemaExplorer';
 import { SideNavWithRouter } from './SideNavWithRouter';
 import { Stage } from './stage';
 import { extractLinks } from './side-nav-loader';
-import { SchemaEditor } from './SchemaEditor';
 import { generateJsonExampleFor, isErrors } from './example';
 import { forSize } from './breakpoints';
 import type { editor, IRange } from 'monaco-editor/editor';
 import { RouteLocation } from './router-types';
+
+const SchemaEditor = lazy(() => import('./SchemaEditor').then(module => ({ default: module.SchemaEditor })));
 
 export type SchemaViewProps = {
   location: RouteLocation;
@@ -120,12 +121,14 @@ export class SchemaViewWR extends React.PureComponent<SchemaViewProps, SchemaVie
           validationResults={this.state.validationResults}
         />
         <SchemaViewWR.EditorContainer>
-          <SchemaEditor
-            initialContent={fullExample}
-            schema={schema}
-            validationRange={this.state.selectedValidationRange}
-            onValidate={(results) => this.setState({ validationResults: results })}
-          />
+          <Suspense fallback={<div>Loading editor…</div>}>
+            <SchemaEditor
+              initialContent={fullExample}
+              schema={schema}
+              validationRange={this.state.selectedValidationRange}
+              onValidate={(results) => this.setState({ validationResults: results })}
+            />
+          </Suspense>
           <SchemaViewWR.EditorContainerHeading>Editor and Validator</SchemaViewWR.EditorContainerHeading>
         </SchemaViewWR.EditorContainer>
       </SchemaViewWR.Container>

@@ -1,8 +1,8 @@
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const path = require('path');
 const webpack = require('webpack');
-const CspHtmlWebpackPlugin = require('csp-html-webpack-plugin');
 const FaviconsWebpackPlugin = require('favicons-webpack-plugin')
+const MonacoWebpackPlugin = require('monaco-editor-webpack-plugin');
 
 module.exports = {
   entry: './src/index.ts',
@@ -17,6 +17,10 @@ module.exports = {
       {
         test: /\.css$/i,
         use: ["style-loader", "css-loader"],
+      },
+      {
+        test: /\.ttf$/,
+        type: 'asset/resource',
       },
       {
         test: /\.md$/i,
@@ -38,11 +42,7 @@ module.exports = {
       publicPath: '/',
       filename: 'index.html'
     }),
-    new CspHtmlWebpackPlugin({
-      // @monaco-editor/react's loader currently fetches the Monaco runtime from this CDN path.
-      'script-src': ["'strict-dynamic'", "https://cdn.jsdelivr.net/npm/monaco-editor@0.55.1/"],
-      'style-src': ["'unsafe-inline'", "'self'", "https://cdn.jsdelivr.net/npm/monaco-editor@0.55.1/"]
-    }),
+    new MonacoWebpackPlugin({ languages: ['json'] }),
     new webpack.DefinePlugin({
       'process': undefined,
       'process.release': null

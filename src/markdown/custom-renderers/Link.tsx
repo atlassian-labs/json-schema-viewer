@@ -3,9 +3,11 @@ import OpenIcon from '@atlaskit/icon/core/link-external';
 import { Components } from 'react-markdown';
 
 export const isExternalLink = (href: string): boolean => {
-  return ![() => href.startsWith('/'), () => href.startsWith('.'), () => href.startsWith('#')].some(
-    (match) => match()
-  );
+  try {
+    return new URL(href, window.location.origin).origin !== window.location.origin;
+  } catch {
+    return true;
+  }
 };
 
 export const LinkRenderer: Components['a'] = ({ href, children }) => {

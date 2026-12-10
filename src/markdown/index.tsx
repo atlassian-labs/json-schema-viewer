@@ -57,6 +57,7 @@ export const Markdown: React.FC<MarkdownProps> = (props: MarkdownProps) => {
         code: CodeRenderer,
         pre: PreRenderer,
         a: LinkRenderer,
+        img: () => null,
         blockquote: BlockQuoteRenderer,
         hr: HorizontalRuleRenderer,
       }}

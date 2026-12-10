@@ -21,8 +21,8 @@ describe('markdown renderer', () => {
     expect(screen.getByText('Hello world')).toBeTruthy();
     // and paragraphs
     expect(screen.getByTitle('para')).toHaveTextContent('This is some safe text!');
-    // but blocks attributes that can run code
-    expect(screen.getByTitle('xssimg')).not.toHaveAttribute('onerror');
+    // remote resources are not rendered, so descriptions cannot beacon on page load
+    expect(screen.queryByTitle('xssimg')).toBeNull();
     // and blocks script and style tags outright
     expect(screen.queryByTitle('xss')).toBeNull();
     expect(screen.queryByTitle('xsscss')).toBeNull();
@@ -39,4 +39,10 @@ describe('markdown renderer', () => {
     expect(screen.getByText('Copy')).toBeInTheDocument();
     expect(screen.getByText('{"answer": 42}')).toBeInTheDocument();
   });
+
+  test.each(['<pre>text</pre>', '<pre></pre>', '<pre><code>a</code><code>b</code></pre>'])(
+    'renders malformed raw pre safely: %s', source => {
+      expect(() => render(<Markdown source={source} />)).not.toThrow();
+    }
+  );
 });

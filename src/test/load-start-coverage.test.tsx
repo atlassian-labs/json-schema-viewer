@@ -15,6 +15,7 @@ function LocationText() {
     <output data-testid="location">
       {location.pathname}
       {location.search}
+      {location.hash}
     </output>
   );
 }
@@ -68,7 +69,7 @@ describe('Start', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Load Schema' }));
 
     expect(screen.getByTestId('location')).toHaveTextContent(
-      '/view/%23?url=https%3A%2F%2Fexample.test%2Fschema.json%3Fversion%3D1'
+      '/view/%23#schema-url=https%3A%2F%2Fexample.test%2Fschema.json%3Fversion%3D1'
     );
   });
 });
@@ -103,6 +104,22 @@ describe('LoadSchema', () => {
     expect(getRecentlyViewedLinks()).toEqual([
       { title: 'Example schema', url: 'https://example.test/schema.json' },
     ]);
+  });
+
+  test('loads a private query URL from the fragment and does not persist it', async () => {
+    const url = 'https://example.test/schema.json?token=secret';
+    (global as any).fetch = jest.fn().mockResolvedValue({ json: () => Promise.resolve({ type: 'object' }) });
+    render(
+      <MemoryRouter initialEntries={[`/view/%23#schema-url=${encodeURIComponent(url)}`]}>
+        <Routes>
+          <Route path="/view/:reference" element={<LoadSchema>{() => <div>Private schema loaded</div>}</LoadSchema>} />
+        </Routes>
+      </MemoryRouter>
+    );
+
+    await waitFor(() => expect(screen.getByText('Private schema loaded')).toBeInTheDocument());
+    expect((global as any).fetch).toHaveBeenCalledWith(url, expect.objectContaining({ credentials: 'omit' }));
+    expect(window.localStorage.getItem(RECENT_STORAGE_KEY)).toBeNull();
   });
 
   test('renders a useful error when fetching the schema fails', async () => {

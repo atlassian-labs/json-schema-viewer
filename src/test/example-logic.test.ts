@@ -49,6 +49,21 @@ describe('generateJsonExampleFor', () => {
     expect(example({ items: { type: 'integer' }, minItems: 2 })).toEqual([2154, 2154]);
   });
 
+  it('caps minimum array size and keeps prototype-shaped property names as data', () => {
+    expect(example({ type: 'array', minItems: 1_000_000, items: { type: 'string' } })).toHaveLength(100);
+    const schema = JSON.parse('{"type":"object","required":["__proto__"],"properties":{"__proto__":{"type":"string"}}}');
+    const value = example(schema) as Record<string, unknown>;
+    expect(Object.getPrototypeOf(value)).toBeNull();
+    expect(value.__proto__).toBe('<string>');
+    expect(({} as any).polluted).toBeUndefined();
+  });
+
+  it('rejects generated examples above the serialization budget', () => {
+    const result = generateJsonExampleFor({ const: Array(1_100).fill('x'.repeat(1024)) } as any,
+      new InternalLookup({ const: true } as any), 'both');
+    expect(isErrors(result)).toBe(true);
+  });
+
   it('includes required and optional properties when generating an object example', () => {
     const schema = {
       type: 'object',

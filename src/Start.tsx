@@ -5,6 +5,7 @@ import { useNavigate, type NavigateFunction } from 'react-router-dom';
 import TextField from '@atlaskit/textfield';
 import Button from '@atlaskit/button';
 import { Markdown } from './markdown';
+import { linkToRoot } from './route-path';
 
 export type StartProps = {
   navigate: NavigateFunction;
@@ -12,6 +13,7 @@ export type StartProps = {
 
 export type StartState = {
   urlInput?: string;
+  allowLocalNetwork?: boolean;
 }
 
 const DevelopingSchemaInstructions = `
@@ -91,12 +93,13 @@ export class StartWR extends React.PureComponent<StartProps, StartState> {
 
   render() {
     const handleOnClick = () => {
-      this.props.navigate(`/view/${encodeURIComponent('#')}?url=${encodeURIComponent(this.state.urlInput || '')}`);
+      this.props.navigate(linkToRoot(['view'], this.state.urlInput || ''), {
+        state: { allowLocalNetwork: this.state.allowLocalNetwork === true }
+      });
     };
 
     const onTextChange: React.FormEventHandler<HTMLInputElement> = e => {
       const currentValue = e.currentTarget.value;
-      console.log('currentValue', currentValue);
       this.setState(() => ({ urlInput: currentValue || '' }));
     }
 
@@ -110,6 +113,7 @@ export class StartWR extends React.PureComponent<StartProps, StartState> {
               <TextField isCompact={false} value={this.state.urlInput || ''} onChange={onTextChange} />
               <Button label="submit" onClick={handleOnClick} appearance="primary">Load Schema</Button>
             </StartWR.Flex>
+            <label><input type="checkbox" checked={this.state.allowLocalNetwork === true} onChange={e => this.setState({ allowLocalNetwork: e.currentTarget.checked })} /> Allow a localhost HTTP schema for this visit</label>
             <StartWR.Guide><Markdown source={DevelopingSchemaInstructions} /></StartWR.Guide>
           </StartWR.InputWidth>
         )}

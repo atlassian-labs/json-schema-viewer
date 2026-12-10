@@ -1,6 +1,6 @@
 import { AtlassianNavigation, Create, ProductHome } from '@atlaskit/atlassian-navigation';
 import { AtlassianIcon, AtlassianLogo } from '@atlaskit/logo';
-import React from 'react';
+import React, { useState } from 'react';
 import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { LoadSchema } from './LoadSchema';
 import { JsonSchema } from './schema';
@@ -10,8 +10,9 @@ import { PopupMenuGroup, Section, ButtonItem, LinkItem, LinkItemProps } from '@a
 import { linkToRoot } from './route-path';
 import { ContentPropsWithClose, PrimaryDropdown } from './PrimaryDropdown';
 import { Docs } from './Docs';
-import { getRecentlyViewedLinks, RecentlyViewedLink } from './recently-viewed';
+import { clearRecentlyViewedLinks, getRecentlyViewedLinks } from './recently-viewed';
 import { exampleSchemas } from "./example-schemas";
+import { SchemaErrorBoundary } from './SchemaErrorBoundary';
 
 const JsonSchemaHome = () => (
   <ProductHome icon={AtlassianIcon} logo={AtlassianLogo} siteTitle="JSON Schema Viewer" />
@@ -36,12 +37,8 @@ const NavigationButtonItem: React.FC<NavigationButtonItemProps> = (props) => {
 
 const NewTabLinkItem: React.FC<LinkItemProps> = (props) => <LinkItem target="_blank" rel="noopener noreferrer" {...props} />;
 
-type RecentlyViewedMenuProps = ContentPropsWithClose & {
-  recentlyViewed: Array<RecentlyViewedLink>;
-};
-
-const RecentlyViewedMenu: React.FC<RecentlyViewedMenuProps> = (props) => {
-  const recentlyViewed = getRecentlyViewedLinks() || [];
+const RecentlyViewedMenu: React.FC<ContentPropsWithClose> = (props) => {
+  const [recentlyViewed, setRecentlyViewed] = useState(getRecentlyViewedLinks() || []);
 
   return (
     <PopupMenuGroup>
@@ -49,6 +46,7 @@ const RecentlyViewedMenu: React.FC<RecentlyViewedMenuProps> = (props) => {
         {recentlyViewed.map(link => (
           <NavigationButtonItem key={link.url} onClick={props.closePopup} exampleUrl={link.url}>{link.title}</NavigationButtonItem>
         ))}
+        {recentlyViewed.length > 0 && <ButtonItem onClick={() => { clearRecentlyViewedLinks(); setRecentlyViewed([]); }}>Clear history</ButtonItem>}
       </Section>
     </PopupMenuGroup>
   );
@@ -136,7 +134,7 @@ class SchemaAppWR extends React.PureComponent<{}, SchemaAppState> {
     const recentlyViewed = getRecentlyViewedLinks();
     if (recentlyViewed !== undefined) {
       primaryItems.unshift(
-        <PrimaryDropdown content={props => <RecentlyViewedMenu recentlyViewed={recentlyViewed} {...props} />} text="Recently viewed" />
+        <PrimaryDropdown content={props => <RecentlyViewedMenu {...props} />} text="Recently viewed" />
       );
     }
 
@@ -154,11 +152,13 @@ class SchemaAppWR extends React.PureComponent<{}, SchemaAppState> {
           <Route path="/view/*" element={(
             <LoadSchema>
               {(schema) => (
-                <SchemaView
-                  basePathSegments={['view']}
-                  schema={schema}
-                  stage="both"
-                />
+                <SchemaErrorBoundary>
+                  <SchemaView
+                    basePathSegments={['view']}
+                    schema={schema}
+                    stage="both"
+                  />
+                </SchemaErrorBoundary>
               )}
             </LoadSchema>
           )} />

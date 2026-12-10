@@ -92,18 +92,21 @@ class ChainContext {
   private _depth: number;
   private _stage: Stage;
   private _parent: JsonSchema | undefined;
+  private _work: { nodes: number };
 
   constructor(
     resolvedReferences: Set<string>,
     lookup: Lookup,
     depth: number,
     stage: Stage,
-    parent: JsonSchema | undefined) {
+    parent: JsonSchema | undefined,
+    work: { nodes: number } = { nodes: 0 }) {
       this._resolvedReferences = resolvedReferences;
       this._lookup = lookup;
       this._depth = depth;
       this._stage = stage;
       this._parent = parent;
+      this._work = work;
   }
 
   get lookup(): Lookup {
@@ -122,6 +125,11 @@ class ChainContext {
     return this._parent;
   }
 
+  public spendWork(): boolean {
+    this._work.nodes += 1;
+    return this._work.nodes <= 50_000 && this._depth <= 100;
+  }
+
   public registerReference(ref: NonNullable<JsonSchema1['$ref']>) {
     this._resolvedReferences.add(ref);
   }
@@ -131,7 +139,7 @@ class ChainContext {
   }
 
   public clone(currentParent: JsonSchema): ChainContext {
-    return new ChainContext(new Set(this._resolvedReferences), this._lookup, this._depth + 1, this._stage, currentParent);
+    return new ChainContext(new Set(this._resolvedReferences), this._lookup, this._depth + 1, this._stage, currentParent, this._work);
   }
 }
 
@@ -187,6 +195,56 @@ function isSchema(t: JsonSchema | Error): t is JsonSchema {
   return !isError(t);
 }
 
+function exceedsSerializedExampleLimit(root: unknown, maximumBytes: number): boolean {
+  type Event = { kind: 'value'; value: unknown } | { kind: 'leave'; value: object } | { kind: 'raw'; value: string };
+  const events: Event[] = [{ kind: 'value', value: root }];
+  const active = new Set<object>();
+  const encoder = new TextEncoder();
+  let bytes = 0;
+  const add = (text: string) => {
+    bytes += encoder.encode(text).byteLength;
+    return bytes > maximumBytes;
+  };
+
+  while (events.length > 0) {
+    const event = events.pop()!;
+    if (event.kind === 'leave') {
+      active.delete(event.value);
+      continue;
+    }
+    if (event.kind === 'raw') {
+      if (add(event.value)) return true;
+      continue;
+    }
+    const value = event.value;
+    if (value === null || typeof value !== 'object') {
+      if (add(JSON.stringify(value))) return true;
+      continue;
+    }
+    if (active.has(value)) return true;
+    active.add(value);
+    events.push({ kind: 'leave', value });
+    if (Array.isArray(value)) {
+      if (add('[') || add(']')) return true;
+      for (let index = value.length - 1; index >= 0; index -= 1) {
+        events.push({ kind: 'value', value: value[index] });
+        if (index > 0) events.push({ kind: 'raw', value: ',' });
+      }
+    } else {
+      const entries = Object.entries(value as Record<string, unknown>);
+      if (add('{') || add('}')) return true;
+      for (let index = entries.length - 1; index >= 0; index -= 1) {
+        const [key, child] = entries[index];
+        events.push({ kind: 'value', value: child });
+        events.push({ kind: 'raw', value: ':' });
+        events.push({ kind: 'raw', value: JSON.stringify(key) });
+        if (index > 0) events.push({ kind: 'raw', value: ',' });
+      }
+    }
+  }
+  return false;
+}
+
 type IgnoredProperty = {
   name: string;
 };
@@ -221,6 +279,9 @@ function getSchemaNameForError(schemaOrRef: JsonSchema): string {
 
 function generateJsonExampleForHelper(context: ChainContext, schemaOrRef: JsonSchema)
   : Example | Errors {
+  if (!context.spendWork()) {
+    return Errors.of(notSupported('Example generation stopped at the schema complexity limit.'));
+  }
   const { lookup } = context;
   const schema = getSchemaFromResult(lookup.getSchema(schemaOrRef));
   if (schema === undefined) {
@@ -313,7 +374,8 @@ function generateJsonExampleForHelper(context: ChainContext, schemaOrRef: JsonSc
           return Example.of([]);
         }
 
-        const itemsToRender = schema.uniqueItems ? 1 : (schema.minItems || 1);
+        const requestedItems = schema.uniqueItems ? 1 : (schema.minItems || 1);
+        const itemsToRender = Math.min(Number.isSafeInteger(requestedItems) && requestedItems > 0 ? requestedItems : 1, 100);
         return Example.of(Array(itemsToRender).fill(itemExample.value));
       }
     } else {
@@ -389,10 +451,10 @@ function generateJsonExampleForHelper(context: ChainContext, schemaOrRef: JsonSc
         }
 
         // Otherwise, just make the example
-        let example: Record<string, Example['value']> = {};
+        const example: Record<string, Example['value']> = Object.create(null);
         nonIgnoredProps.forEach(prop => {
           if (isExample(prop.example)) {
-            example[prop.name] = prop.example.value;
+            Object.defineProperty(example, prop.name, { value: prop.example.value, enumerable: true, configurable: true, writable: true });
           }
         });
         return Example.of(example);
@@ -433,7 +495,7 @@ function generateJsonExampleForHelper(context: ChainContext, schemaOrRef: JsonSc
       }
 
       if (matchedType === 'object') {
-        const example = Object.assign({}, ...examples);
+        const example = Object.assign(Object.create(null), ...examples);
         return Example.of(example);
       } else if (matchedType === 'string' || matchedType === 'number' || matchedType === 'boolean') {
         return Example.of(examples[0]);
@@ -453,7 +515,13 @@ export function generateJsonExampleFor(
   lookup: Lookup,
   stage: Stage): Example | Errors {
   try {
-    return generateJsonExampleForHelper(new ChainContext(new Set<string>(), lookup, 0, stage, undefined), schemaOrRef);
+    const result = generateJsonExampleForHelper(new ChainContext(new Set<string>(), lookup, 0, stage, undefined), schemaOrRef);
+    if (isExample(result)) {
+      if (exceedsSerializedExampleLimit(result.value, 1024 * 1024)) {
+        return Errors.of(notSupported('Generated example exceeds the 1 MiB size limit.'));
+      }
+    }
+    return result;
   } catch(e) {
     return Errors.of(
       new Error('ran-out-of-memory', `Ran out of memory: ${e}`)

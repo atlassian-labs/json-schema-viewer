@@ -93,7 +93,12 @@ export const CodeRenderer: React.FC<MarkdownCodeProps> = (props) => {
 };
 
 export const PreRenderer: React.FC<React.ComponentPropsWithoutRef<'pre'>> = ({ children }) => {
-  const child = React.Children.only(children);
+  const childrenArray = React.Children.toArray(children);
+  if (childrenArray.length !== 1) {
+    return <pre>{children}</pre>;
+  }
+
+  const child = childrenArray[0];
 
   if (React.isValidElement<MarkdownCodeProps>(child) && child.type === CodeRenderer) {
     const { code, language } = getCodeAndLanguage(child.props.children, child.props.className);
