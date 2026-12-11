@@ -53,7 +53,17 @@ module.exports = {
     new FaviconsWebpackPlugin({
       logo: './src/logo.svg',
       publicPath: '/',
-      prefix: 'auto/[contenthash]'
+      prefix: 'auto/[contenthash]',
+      favicons: {
+        icons: {
+          android: false,
+          appleIcon: false,
+          appleStartup: false,
+          favicons: ['favicon.ico'],
+          windows: false,
+          yandex: false,
+        },
+      },
     })
   ]
 };
