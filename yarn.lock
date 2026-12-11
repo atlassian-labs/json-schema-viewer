@@ -3304,6 +3304,11 @@
     polished "^4.2.2"
     uuid "^9.0.0"
 
+"@storybook/addon-actions@9.0.8":
+  version "9.0.8"
+  resolved "https://registry.yarnpkg.com/@storybook/addon-actions/-/addon-actions-9.0.8.tgz#0a9a044c31dd20e5aaa22eb0cb4e36771f40def8"
+  integrity sha512-LFePu7PPnWN0Il/uoUpmA5T0J0C7d6haJIbg0pXrjxW2MQVSYXE4S4LSUz8fOImltBDV3xAl6tLPYHFj6VcrOA==
+
 "@storybook/addon-backgrounds@8.6.19":
   version "8.6.19"
   resolved "https://registry.yarnpkg.com/@storybook/addon-backgrounds/-/addon-backgrounds-8.6.19.tgz#2dc77858b845a72b52611b086e42d60028901834"
