@@ -64,8 +64,11 @@ class LoadSchemaWR extends React.PureComponent<LoadSchemaProps, LoadSchemaState>
 
    private getUrlFromProps(location = this.props.location): string | null {
       const urlToFetch = new URLSearchParams(location.search);
-      const queryUrl = urlToFetch.get('url');
+      const outerUrl = new URLSearchParams(window.location.search);
+      const queryUrl = urlToFetch.get('url') || outerUrl.get('url');
       if (queryUrl) return queryUrl;
+      const schemaUrl = urlToFetch.get('schema-url') || outerUrl.get('schema-url');
+      if (schemaUrl) return schemaUrl;
       const hash = location.hash || '';
       return new URLSearchParams(hash.startsWith('#') ? hash.slice(1) : hash).get('schema-url');
    }

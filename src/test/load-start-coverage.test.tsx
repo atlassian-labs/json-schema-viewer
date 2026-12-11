@@ -69,7 +69,7 @@ describe('Start', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Load Schema' }));
 
     expect(screen.getByTestId('location')).toHaveTextContent(
-      '/view/%23#schema-url=https%3A%2F%2Fexample.test%2Fschema.json%3Fversion%3D1'
+      '/view/%23?schema-url=https%3A%2F%2Fexample.test%2Fschema.json%3Fversion%3D1'
     );
   });
 });

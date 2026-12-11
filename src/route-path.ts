@@ -1,3 +1,5 @@
+import { getViewPathRoutingMode, type ViewPathRoutingMode } from './routing-mode';
+
 export type PathElement = {
   title: string;
   reference: string;
@@ -18,18 +20,36 @@ export function linkTo(basePathSegments: Array<string>, references: Array<string
   return firstSection + references.map(ref => encodeURIComponent(ref)).join('/');
 }
 
-function linkToComponentInUrl(basePathSegments: Array<string>, component: string, url: string): string {
+function linkToComponentInUrl(
+  basePathSegments: Array<string>,
+  component: string,
+  url: string,
+  mode: ViewPathRoutingMode,
+): string {
   const path = linkTo(basePathSegments, [component]);
+  if (mode === 'fragment') {
+    const parameter = shouldUseFragmentForSchemaUrl(url) ? 'schema-url' : 'url';
+    return `${path}?${parameter}=${encodeURIComponent(url)}`;
+  }
+
   return shouldUseFragmentForSchemaUrl(url)
     ? `${path}#schema-url=${encodeURIComponent(url)}`
     : `${path}?url=${encodeURIComponent(url)}`;
 }
 
-export function linkToRoot(basePathSegments: Array<string>, url: string): string {
-  return linkToComponentInUrl(basePathSegments, '#', url);
+export function linkToRoot(
+  basePathSegments: Array<string>,
+  url: string,
+  mode: ViewPathRoutingMode = getViewPathRoutingMode(),
+): string {
+  return linkToComponentInUrl(basePathSegments, '#', url, mode);
 }
 
-export function externalLinkTo(basePathSegments: Array<string>, externalRef: string): string | null {
+export function externalLinkTo(
+  basePathSegments: Array<string>,
+  externalRef: string,
+  mode: ViewPathRoutingMode = getViewPathRoutingMode(),
+): string | null {
   try {
     const parsedUrl = new URL(externalRef);
 
@@ -42,7 +62,7 @@ export function externalLinkTo(basePathSegments: Array<string>, externalRef: str
     const pathSegment = parsedUrl.hash.startsWith('#') ? parsedUrl.hash : '#';
     parsedUrl.hash = '';
     const url = parsedUrl.toString();
-    return linkToComponentInUrl(basePathSegments, pathSegment, url);
+    return linkToComponentInUrl(basePathSegments, pathSegment, url, mode);
   } catch(e) {
     return null;
   }

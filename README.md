@@ -23,6 +23,22 @@ To run this project locally:
 
 Now open: http://localhost:8080 to see the site and develop it live.
 
+### Viewer URL routing
+
+The viewer uses fragment routing by default. Its view path is stored after `#`, so CloudFront receives the shared site path for different selections within a schema. The schema source is still carried by the `url` query parameter in the app route.
+
+Routing mode is selected when the bundle is built:
+
+``` shell
+# Default fragment routing
+yarn start
+
+# Use pathname routing for compatibility checks
+VIEW_PATH_ROUTING_MODE=path yarn start
+```
+
+The same setting applies to `yarn build-prod` and deployment builds. If unset, it defaults to `fragment`. Either build accepts links from both modes and rewrites the address to its selected mode without reloading the page.
+
 ## Deployment
 
 To publish new SPA website resources to this AWS stack (this is the most common operation you will perform):

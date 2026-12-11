@@ -2,12 +2,20 @@ import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 
 const fixtureUrl = '/e2e-fixtures/schema.json';
+const routingMode = process.env.VIEW_PATH_ROUTING_MODE || 'fragment';
 
 async function openFixture(page: Page) {
   await page.goto('/');
-  const url = new URL(fixtureUrl, page.url()).href;
+  const url = new URL(fixtureUrl, 'http://127.0.0.1:4173').href;
   await page.goto(`/view/%23?url=${encodeURIComponent(url)}`);
   await expect(page.getByRole('heading', { name: 'Smoke Schema', exact: true })).toBeVisible();
+  if (routingMode === 'fragment') {
+    await expect.poll(() => new URL(page.url()).hash).toContain('/view/%23');
+    expect(new URL(page.url()).pathname).toBe('/');
+  } else {
+    expect(new URL(page.url()).pathname).toBe('/view/%23');
+    expect(new URL(page.url()).hash).toBe('');
+  }
 }
 
 test('loads a local schema, follows a reference, and renders an example', async ({ page }) => {
@@ -38,6 +46,29 @@ test('loads a local schema, follows a reference, and renders an example', async 
 
   await page.goto('/docs/introduction');
   await expect(page.getByRole('heading', { name: 'Introduction', exact: true })).toBeVisible();
+  if (routingMode === 'fragment') {
+    expect(new URL(page.url()).pathname).toBe('/');
+    expect(new URL(page.url()).hash).toBe('#/docs/introduction');
+  } else {
+    expect(new URL(page.url()).pathname).toBe('/docs/introduction');
+  }
+});
+
+test('rewrites URLs from the other routing mode to the build-selected format', async ({ page }) => {
+  const url = new URL(fixtureUrl, 'http://127.0.0.1:4173').href;
+  const pathModeUrl = `/view/%23?url=${encodeURIComponent(url)}`;
+  const fragmentModeUrl = `/#/view/%23?url=${encodeURIComponent(url)}`;
+  await page.goto(routingMode === 'fragment' ? pathModeUrl : fragmentModeUrl);
+
+  await expect(page.getByRole('heading', { name: 'Smoke Schema', exact: true })).toBeVisible();
+  if (routingMode === 'fragment') {
+    expect(new URL(page.url()).pathname).toBe('/');
+    expect(new URL(page.url()).hash).toBe('#/view/%23');
+    expect(new URL(page.url()).searchParams.get('url')).toBe(url);
+  } else {
+    expect(new URL(page.url()).pathname).toBe('/view/%23');
+    expect(new URL(page.url()).hash).toBe('');
+  }
 });
 
 test('renders the schema journey on a compact viewport', async ({ page }) => {

@@ -9,7 +9,7 @@ jest.mock('../SchemaApp', () => ({
 import { App } from '../BrowserApp';
 
 describe('BrowserApp', () => {
-  test('mounts the schema application inside a browser router', () => {
+  test('mounts the schema application inside the configured router', () => {
     render(<App />);
 
     expect(screen.getByTestId('schema-app')).toHaveTextContent('Schema application');

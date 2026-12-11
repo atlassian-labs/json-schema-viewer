@@ -15,6 +15,7 @@ import { CodeBlockWithCopy } from './code-block-with-copy';
 import { generateJsonExampleFor, isExample } from './example';
 import { Stage, shouldShowInStage } from './stage';
 import { externalLinkTo, linkTo, PathElement } from './route-path';
+import { getCurrentRouteHref } from './routing-mode';
 import { ClickElement, Type, Anything } from './Type';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { getTitle, findTitle } from './title';
@@ -124,7 +125,7 @@ const Permalink: React.FC = () => {
   return (
     <Button
         appearance="link"
-        href={location.pathname + location.search}
+        href={getCurrentRouteHref(location)}
         iconBefore={<LinkIcon label="permalink" />}
       >Permalink
     </Button>

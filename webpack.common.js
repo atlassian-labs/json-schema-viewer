@@ -3,6 +3,11 @@ const path = require('path');
 const webpack = require('webpack');
 const FaviconsWebpackPlugin = require('favicons-webpack-plugin')
 const MonacoWebpackPlugin = require('monaco-editor-webpack-plugin');
+const viewPathRoutingMode = process.env.VIEW_PATH_ROUTING_MODE || 'fragment';
+
+if (!['fragment', 'path'].includes(viewPathRoutingMode)) {
+  throw new Error('VIEW_PATH_ROUTING_MODE must be either "fragment" or "path".');
+}
 
 module.exports = {
   entry: './src/index.ts',
@@ -45,7 +50,8 @@ module.exports = {
     new MonacoWebpackPlugin({ languages: ['json'] }),
     new webpack.DefinePlugin({
       'process': undefined,
-      'process.release': null
+      'process.release': null,
+      '__VIEW_PATH_ROUTING_MODE__': JSON.stringify(viewPathRoutingMode)
     }),
     new webpack.EnvironmentPlugin({
       ANALYTICS_NEXT_MODERN_CONTEXT: true
