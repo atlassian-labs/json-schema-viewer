@@ -92,7 +92,7 @@
     "@storybook/react-webpack5": "8.6.19",
     "@storybook/test": "8.6.19",
     "@testing-library/dom": "10.4.2",
-    "@testing-library/jest-dom": "7.0.1",
+    "@testing-library/jest-dom": "8.0.0",
     "@testing-library/react": "16.3.3",
     "@types/jest": "30.0.0",
     "@types/js-yaml": "4.0.9",
