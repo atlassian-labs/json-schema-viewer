@@ -240,6 +240,15 @@
     bind-event-listener "^3.0.0"
     tiny-invariant "^1.2.0"
 
+"@atlaskit/ds-lib@^9.0.0":
+  version "9.0.1"
+  resolved "https://registry.yarnpkg.com/@atlaskit/ds-lib/-/ds-lib-9.0.1.tgz#b27c0eb7056ddbd00a3b3953c67b9e081f312ada"
+  integrity sha512-kXIrQSAJr5jG/ArFsvdoCRe/8ZPFBF8byJ+ofA6RvTOYcGEHSsoepjSuJy5PjUYUMLclpzC02kh5lAEKPjXJ8w==
+  dependencies:
+    "@babel/runtime" "^7.0.0"
+    bind-event-listener "^3.0.0"
+    tiny-invariant "^1.2.0"
+
 "@atlaskit/empty-state@^12.2.2":
   version "12.2.2"
   resolved "https://registry.npmjs.org/@atlaskit/empty-state/-/empty-state-12.2.2.tgz#222134709f5c1928b91e7b4c274e7325856a52ee"
@@ -314,17 +323,17 @@
     bind-event-listener "^3.0.0"
     tiny-invariant "^1.2.0"
 
-"@atlaskit/logo@^23.0.0", "@atlaskit/logo@^23.1.0":
-  version "23.1.0"
-  resolved "https://registry.npmjs.org/@atlaskit/logo/-/logo-23.1.0.tgz#afa32d843026aa302b206558672cd1956f83ac46"
-  integrity sha512-J1h5eixFLqvsiogBhRxGK4g8J47xPe2rMJN+pqKzTTYb2jaEuFT6d2B+vvLLPCtTiaObfoSQRQuh3OL6iEuijA==
+"@atlaskit/logo@^23.0.0", "@atlaskit/logo@^23.3.3":
+  version "23.3.3"
+  resolved "https://registry.yarnpkg.com/@atlaskit/logo/-/logo-23.3.3.tgz#fc3d563583678011aaa8139319d85ae1077cb635"
+  integrity sha512-ITQfprX6Bd0XlqBDYauz3Y/VO4JIw1+PoI5jLQcgKxdXYVGW7UEa+pPyeXUGISaSmkhdxffYYk7UsUrgLt/zGA==
   dependencies:
     "@atlaskit/css" "^1.1.0"
-    "@atlaskit/ds-lib" "^8.0.0"
+    "@atlaskit/ds-lib" "^9.0.0"
     "@atlaskit/platform-feature-flags" "^2.2.0"
     "@atlaskit/react-compiler-gating" "^0.2.0"
     "@atlaskit/theme" "^28.2.0"
-    "@atlaskit/tokens" "^18.2.0"
+    "@atlaskit/tokens" "^20.14.0"
     "@babel/runtime" "^7.0.0"
     "@compiled/react" "^1.0.2"
 
@@ -559,6 +568,19 @@
   integrity sha512-WqHSg4FF/Zf7vupaaG3kRGuClxtcjFf6AGMQmM4K7pVJSlzLfwy/GvL7sFKweQNhL2Fv9LGEP6iuGX+KZ5mZNA==
   dependencies:
     "@atlaskit/ds-lib" "^8.0.0"
+    "@atlaskit/platform-feature-flags" "^2.2.0"
+    "@atlaskit/react-compiler-gating" "^0.2.0"
+    "@babel/runtime" "^7.0.0"
+    "@babel/traverse" "^7.23.2"
+    "@babel/types" "^7.20.0"
+    bind-event-listener "^3.0.0"
+
+"@atlaskit/tokens@^20.14.0":
+  version "20.15.0"
+  resolved "https://registry.yarnpkg.com/@atlaskit/tokens/-/tokens-20.15.0.tgz#5702303805b53bb052b6d7df5c4fd966694c1f23"
+  integrity sha512-G+jxuBsAUXdJIELgU0Juf2lplZlUCU0DnSnmpD4vLbRAMwKF1XCAWKlIj1AO+wl7dlxqUiBOSs1RIt8c+DGdfQ==
+  dependencies:
+    "@atlaskit/ds-lib" "^9.0.0"
     "@atlaskit/platform-feature-flags" "^2.2.0"
     "@atlaskit/react-compiler-gating" "^0.2.0"
     "@babel/runtime" "^7.0.0"
