@@ -115,7 +115,7 @@
     "style-loader": "^4.0.0",
     "typescript": "5.9.3",
     "webpack": "5.111.1",
-    "webpack-cli": "5.1.4",
+    "webpack-cli": "7.3.2",
     "webpack-dev-server": "5.2.7",
     "webpack-merge": "5.10.0"
   },
