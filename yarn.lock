@@ -122,26 +122,26 @@
     "@babel/runtime" "^7.0.0"
     "@compiled/react" "^1.0.2"
 
-"@atlaskit/breadcrumbs@^17.7.4":
-  version "17.7.4"
-  resolved "https://registry.npmjs.org/@atlaskit/breadcrumbs/-/breadcrumbs-17.7.4.tgz#bf317b23b96c572d2196d110378c895ce347f2d9"
-  integrity sha512-O4OUFtesDCFupdS2OCDp3qj6YhH2Y1KYUnaRTkGbg6DisLIQDVddEwfwSQWePOOUMBcELh2pKX0E3jecI8oI0w==
+"@atlaskit/breadcrumbs@^17.8.9":
+  version "17.8.9"
+  resolved "https://registry.yarnpkg.com/@atlaskit/breadcrumbs/-/breadcrumbs-17.8.9.tgz#74f50f623175d6ff995791809f57efb592b98890"
+  integrity sha512-9I7eUoxuCpp4f+KjMiiXXEbC0Xz5j5ByUiFNbAS5uMn/qHrqnw4Vwc0sal3pzzZNkMOV2FCdMWgra4MbsUp++A==
   dependencies:
-    "@atlaskit/analytics-next" "^12.5.0"
+    "@atlaskit/analytics-next" "^12.6.0"
     "@atlaskit/browser-apis" "^1.2.0"
-    "@atlaskit/button" "^25.3.0"
+    "@atlaskit/button" "^25.8.0"
     "@atlaskit/css" "^1.1.0"
-    "@atlaskit/dropdown-menu" "^18.3.0"
-    "@atlaskit/ds-lib" "^8.0.0"
-    "@atlaskit/icon" "^37.7.0"
+    "@atlaskit/dropdown-menu" "^22.2.0"
+    "@atlaskit/ds-lib" "^9.0.0"
+    "@atlaskit/icon" "^38.3.0"
     "@atlaskit/platform-feature-flags" "^2.2.0"
-    "@atlaskit/primitives" "^22.5.0"
+    "@atlaskit/primitives" "^23.0.0"
     "@atlaskit/react-compiler-gating" "^0.2.0"
     "@atlaskit/skeleton" "^4.4.0"
-    "@atlaskit/tokens" "^18.0.0"
-    "@atlaskit/tooltip" "^24.3.0"
+    "@atlaskit/tokens" "^20.15.0"
+    "@atlaskit/tooltip" "^24.4.0"
     "@babel/runtime" "^7.0.0"
-    "@compiled/react" "^1.0.2"
+    "@compiled/react" "^2.0.0"
 
 "@atlaskit/browser-apis@^1.2.0":
   version "1.2.0"
@@ -221,28 +221,28 @@
     "@babel/runtime" "^7.0.0"
     "@compiled/react" "^1.0.2"
 
-"@atlaskit/dropdown-menu@^18.3.0":
-  version "18.3.4"
-  resolved "https://registry.npmjs.org/@atlaskit/dropdown-menu/-/dropdown-menu-18.3.4.tgz#0474c51f1bfa1b9f317d9ce0cfd7ac2d1b274a48"
-  integrity sha512-Y3JnPdB1JJkkG+tgNLSw7D11WQBhp13mNAbIoQ0ltNGDEJ4ClqkT0XtCyvHywVkaT9w4GkxfsGyHHyx649wU2w==
+"@atlaskit/dropdown-menu@^22.2.0":
+  version "22.2.14"
+  resolved "https://registry.yarnpkg.com/@atlaskit/dropdown-menu/-/dropdown-menu-22.2.14.tgz#685abc9e1803e740f0709b76633277ceefdc88b8"
+  integrity sha512-vT9SEn+Mze1OQYTIbw2CUZpB+sWnIg1KqcFMZzzHWjHMeobNjyChXPrYPPh8ASqVf4SDInF/jo7U0b8VIqXDDQ==
   dependencies:
-    "@atlaskit/button" "^25.3.0"
+    "@atlaskit/button" "^25.8.0"
     "@atlaskit/css" "^1.1.0"
-    "@atlaskit/ds-lib" "^8.0.0"
-    "@atlaskit/icon" "^37.7.0"
-    "@atlaskit/layering" "^5.2.0"
-    "@atlaskit/menu" "^11.0.0"
+    "@atlaskit/ds-lib" "^9.0.0"
+    "@atlaskit/icon" "^38.3.0"
+    "@atlaskit/layering" "^6.1.0"
+    "@atlaskit/menu" "^11.2.0"
     "@atlaskit/platform-feature-flags" "^2.2.0"
-    "@atlaskit/popup" "^6.3.0"
-    "@atlaskit/primitives" "^22.5.0"
+    "@atlaskit/popup" "^11.1.0"
+    "@atlaskit/primitives" "^23.0.0"
     "@atlaskit/react-compiler-gating" "^0.2.0"
     "@atlaskit/spinner" "^20.4.0"
     "@atlaskit/theme" "^28.2.0"
-    "@atlaskit/tokens" "^18.1.0"
-    "@atlaskit/top-layer" "^5.0.0"
+    "@atlaskit/tokens" "^20.15.0"
+    "@atlaskit/top-layer" "^8.4.0"
     "@atlaskit/visually-hidden" "^4.4.0"
     "@babel/runtime" "^7.0.0"
-    "@compiled/react" "^1.0.2"
+    "@compiled/react" "^2.0.0"
     bind-event-listener "^3.0.0"
 
 "@atlaskit/ds-lib@^8.0.0":

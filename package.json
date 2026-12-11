@@ -45,7 +45,7 @@
   },
   "dependencies": {
     "@atlaskit/atlassian-navigation": "^6.4.17",
-    "@atlaskit/breadcrumbs": "^17.7.4",
+    "@atlaskit/breadcrumbs": "^17.8.9",
     "@atlaskit/button": "^25.3.5",
     "@atlaskit/code": "^19.2.4",
     "@atlaskit/css-reset": "^8.4.10",
