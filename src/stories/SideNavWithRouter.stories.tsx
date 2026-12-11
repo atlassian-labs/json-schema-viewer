@@ -1,6 +1,5 @@
 import React from 'react';
 import { StoryFn, Meta } from '@storybook/react';
-import { action } from '@storybook/addon-actions';
 import { SideNavWithRouter, SideNavWithRouterProps, GroupSideNavLink, SingleSideNavLink, SideNavLink } from '../SideNavWithRouter';
 import { DebuggingMemoryRouter } from './DebuggingMemoryRouter';
 

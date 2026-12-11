@@ -1,6 +1,5 @@
 import React from 'react';
 import { StoryFn, Meta } from '@storybook/react';
-import { action } from '@storybook/addon-actions';
 import { JsonSchema, JsonSchema1 } from '../schema';
 import { SchemaExplorer, SchemaExplorerProps } from '../SchemaExplorer';
 import { SchemaReturnerLookup } from './schema-returner-lookup';
