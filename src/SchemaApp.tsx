@@ -13,6 +13,7 @@ import { Docs } from './Docs';
 import { clearRecentlyViewedLinks, getRecentlyViewedLinks } from './recently-viewed';
 import { exampleSchemas } from "./example-schemas";
 import { SchemaErrorBoundary } from './SchemaErrorBoundary';
+import { navigateToRouteHref } from './routing-mode';
 
 const JsonSchemaHome = () => (
   <ProductHome icon={AtlassianIcon} logo={AtlassianLogo} siteTitle="JSON Schema Viewer" />
@@ -29,7 +30,7 @@ const NavigationButtonItem: React.FC<NavigationButtonItemProps> = (props) => {
   const linkLocation = linkToRoot(['view'], props.exampleUrl);
   const onClick = (e: React.MouseEvent | React.KeyboardEvent) => {
     e.preventDefault();
-    navigate(linkLocation);
+    navigateToRouteHref(navigate, linkLocation);
     props.onClick();
   };
   return <LinkItem href={linkLocation} onClick={onClick}>{props.children}</LinkItem>

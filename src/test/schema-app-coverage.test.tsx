@@ -87,7 +87,7 @@ describe('SchemaApp', () => {
 
     expect(screen.getByRole('link', { name: 'Atlassian Forge' })).toHaveAttribute(
       'href',
-      '/view/%23?url=https%3A%2F%2Funpkg.com%2F%40forge%2Fmanifest%40latest%2Fout%2Fschema%2Fmanifest-schema.json'
+      '/?url=https%3A%2F%2Funpkg.com%2F%40forge%2Fmanifest%40latest%2Fout%2Fschema%2Fmanifest-schema.json#/view/%23'
     );
     expect(screen.getByRole('link', { name: 'Schemastore Repository' })).toHaveAttribute(
       'target',

@@ -28,8 +28,9 @@ function linkToComponentInUrl(
 ): string {
   const path = linkTo(basePathSegments, [component]);
   if (mode === 'fragment') {
-    const parameter = shouldUseFragmentForSchemaUrl(url) ? 'schema-url' : 'url';
-    return `${path}?${parameter}=${encodeURIComponent(url)}`;
+    return shouldUseFragmentForSchemaUrl(url)
+      ? `/#${path}?schema-url=${encodeURIComponent(url)}`
+      : `/?url=${encodeURIComponent(url)}#${path}`;
   }
 
   return shouldUseFragmentForSchemaUrl(url)

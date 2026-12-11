@@ -16,8 +16,9 @@ import { generateJsonExampleFor, isExample } from './example';
 import { Stage, shouldShowInStage } from './stage';
 import { externalLinkTo, linkTo, PathElement } from './route-path';
 import { getCurrentRouteHref } from './routing-mode';
+import { RouteLink } from './RouteLink';
 import { ClickElement, Type, Anything } from './Type';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { getTitle, findTitle } from './title';
 import { LinkPreservingSearch, NavLinkPreservingSearch } from './search-preserving-link';
 import { dump } from 'js-yaml';
@@ -403,7 +404,7 @@ function createClickElement(details: JsonSchemaObjectClickProps): ClickElement {
       if (externalUrl === null) {
         return <Anything />;
       } else {
-        return <Link to={externalUrl}>$ref: {props.schema.$ref}</Link>;
+        return <RouteLink to={externalUrl}>$ref: {props.schema.$ref}</RouteLink>;
       }
     }
 

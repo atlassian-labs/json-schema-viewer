@@ -25,7 +25,7 @@ Now open: http://localhost:8080 to see the site and develop it live.
 
 ### Viewer URL routing
 
-The viewer uses fragment routing by default. Its view path is stored after `#`, so CloudFront receives the shared site path for different selections within a schema. The schema source is still carried by the `url` query parameter in the app route.
+The viewer uses fragment routing by default. Its view path is stored after `#`, so CloudFront receives the shared site path for different selections within a schema. For ordinary schema URLs, the outer `?url=...` remains before the fragment, for example `/?url=<schema-source>#/view/<tree-path>`.
 
 Routing mode is selected when the bundle is built:
 

@@ -12,6 +12,7 @@ async function openFixture(page: Page) {
   if (routingMode === 'fragment') {
     await expect.poll(() => new URL(page.url()).hash).toContain('/view/%23');
     expect(new URL(page.url()).pathname).toBe('/');
+    expect(new URL(page.url()).searchParams.get('url')).toBe(url);
   } else {
     expect(new URL(page.url()).pathname).toBe('/view/%23');
     expect(new URL(page.url()).hash).toBe('');
@@ -68,6 +69,25 @@ test('rewrites URLs from the other routing mode to the build-selected format', a
   } else {
     expect(new URL(page.url()).pathname).toBe('/view/%23');
     expect(new URL(page.url()).hash).toBe('');
+  }
+});
+
+test('loading a schema from the start page uses the configured canonical URL', async ({ page }) => {
+  const url = new URL(fixtureUrl, 'http://127.0.0.1:4173').href;
+  await page.goto('/');
+  await page.getByRole('textbox').fill(url);
+  await page.getByRole('button', { name: 'Load Schema' }).click();
+  await expect(page.getByRole('heading', { name: 'Smoke Schema', exact: true })).toBeVisible();
+
+  const finalUrl = new URL(page.url());
+  if (routingMode === 'fragment') {
+    expect(finalUrl.pathname).toBe('/');
+    expect(finalUrl.search).toBe('');
+    expect(finalUrl.hash).toBe(`#/view/%23?schema-url=${encodeURIComponent(url)}`);
+  } else {
+    expect(finalUrl.pathname).toBe('/view/%23');
+    expect(finalUrl.search).toBe('');
+    expect(finalUrl.hash).toBe(`#schema-url=${encodeURIComponent(url)}`);
   }
 });
 

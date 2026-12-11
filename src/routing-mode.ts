@@ -1,3 +1,5 @@
+import type { NavigateFunction, NavigateOptions } from 'react-router-dom';
+
 export type ViewPathRoutingMode = 'fragment' | 'path';
 
 declare const __VIEW_PATH_ROUTING_MODE__: ViewPathRoutingMode;
@@ -14,6 +16,30 @@ export function getCurrentRouteHref(location: { pathname: string; search: string
   }
 
   return `${location.pathname}${location.search}${location.hash || ''}`;
+}
+
+export function navigateToRouteHref(
+  navigate: NavigateFunction,
+  href: string,
+  options?: NavigateOptions,
+): void {
+  if (getViewPathRoutingMode() === 'path') {
+    navigate(href, options);
+    return;
+  }
+
+  const target = new URL(href, window.location.href);
+  if (target.origin !== window.location.origin) {
+    window.location.assign(target.href);
+    return;
+  }
+
+  const route = target.hash.startsWith('#/')
+    ? target.hash.slice(1)
+    : `${target.pathname}${target.search}`;
+  window.history.pushState(window.history.state, '', `${target.pathname}${target.search}${target.hash}`);
+  navigate(route, { ...options, replace: true });
+  window.history.replaceState(window.history.state, '', target.href);
 }
 
 function queryFromSearch(search: string): URLSearchParams {

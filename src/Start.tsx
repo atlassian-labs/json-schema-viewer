@@ -6,6 +6,7 @@ import TextField from '@atlaskit/textfield';
 import Button from '@atlaskit/button';
 import { Markdown } from './markdown';
 import { linkToRoot } from './route-path';
+import { navigateToRouteHref } from './routing-mode';
 
 export type StartProps = {
   navigate: NavigateFunction;
@@ -93,7 +94,7 @@ export class StartWR extends React.PureComponent<StartProps, StartState> {
 
   render() {
     const handleOnClick = () => {
-      this.props.navigate(linkToRoot(['view'], this.state.urlInput || ''), {
+      navigateToRouteHref(this.props.navigate, linkToRoot(['view'], this.state.urlInput || ''), {
         state: { allowLocalNetwork: this.state.allowLocalNetwork === true }
       });
     };
