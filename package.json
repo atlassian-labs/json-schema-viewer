@@ -44,7 +44,7 @@
     "**/regenerate": "1.5.0"
   },
   "dependencies": {
-    "@atlaskit/atlassian-navigation": "^6.4.5",
+    "@atlaskit/atlassian-navigation": "^6.4.17",
     "@atlaskit/breadcrumbs": "^17.7.4",
     "@atlaskit/button": "^25.3.5",
     "@atlaskit/code": "^19.2.4",
