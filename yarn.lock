@@ -309,7 +309,7 @@
     "@babel/runtime" "^7.0.0"
     "@compiled/react" "^1.0.2"
 
-"@atlaskit/icon@^37.7.0", "@atlaskit/icon@^37.7.2":
+"@atlaskit/icon@^37.7.0":
   version "37.7.2"
   resolved "https://registry.npmjs.org/@atlaskit/icon/-/icon-37.7.2.tgz#6d8943b5f1dbfccae2441144085d6afe520c845c"
   integrity sha512-O0541wAfDzqTykZFhkbb+UMepgeoxOGmfYxHoFYZULpfW+mXVW6hpey7eSNSkTcuXm9Lhavyt8YccZNmZNbA8A==
@@ -395,21 +395,6 @@
     "@atlaskit/react-compiler-gating" "^0.2.0"
     "@atlaskit/spinner" "^20.4.0"
     "@atlaskit/tokens" "^18.0.0"
-    "@babel/runtime" "^7.0.0"
-    "@compiled/react" "^1.0.2"
-
-"@atlaskit/menu@^11.0.0":
-  version "11.0.0"
-  resolved "https://registry.npmjs.org/@atlaskit/menu/-/menu-11.0.0.tgz#592a413ef0b78382f6ae909ee6975f6b0c4c79b0"
-  integrity sha512-RrpOoK7P2kFBKh6ft+sxPFdV56ytF5X4T2AxwFl7VXmGLSC+ezVuHykst6mVKbxVDbeMIbLLYPaXAcXECZJozw==
-  dependencies:
-    "@atlaskit/app-provider" "^7.0.0"
-    "@atlaskit/css" "^1.1.0"
-    "@atlaskit/interaction-context" "^4.1.0"
-    "@atlaskit/platform-feature-flags" "^2.2.0"
-    "@atlaskit/primitives" "^22.5.0"
-    "@atlaskit/react-compiler-gating" "^0.2.0"
-    "@atlaskit/tokens" "^18.1.0"
     "@babel/runtime" "^7.0.0"
     "@compiled/react" "^1.0.2"
 
@@ -506,7 +491,7 @@
     memoize-one "^6.0.0"
     tiny-invariant "^1.2.0"
 
-"@atlaskit/popup@^6.3.0", "@atlaskit/popup@^6.3.8":
+"@atlaskit/popup@^6.3.8":
   version "6.3.8"
   resolved "https://registry.npmjs.org/@atlaskit/popup/-/popup-6.3.8.tgz#d558299e2f47a8c4da32fd98a5e375072c8b677d"
   integrity sha512-OHkVgBXBSUOf2Rlwdi+5UFAG6kmR5waoiigGP6l7GD+Kpj6g9hqvSU+wi03uWpTnG3CFybttymq3Suo1ns/MSw==
@@ -699,7 +684,7 @@
     "@compiled/react" "^1.0.2"
     bind-event-listener "^3.0.0"
 
-"@atlaskit/tokens@^18.0.0", "@atlaskit/tokens@^18.1.0", "@atlaskit/tokens@^18.2.0":
+"@atlaskit/tokens@^18.0.0", "@atlaskit/tokens@^18.2.0":
   version "18.2.0"
   resolved "https://registry.npmjs.org/@atlaskit/tokens/-/tokens-18.2.0.tgz#0ddaad666658970612f6db1cf5f921347cc09e9e"
   integrity sha512-WqHSg4FF/Zf7vupaaG3kRGuClxtcjFf6AGMQmM4K7pVJSlzLfwy/GvL7sFKweQNhL2Fv9LGEP6iuGX+KZ5mZNA==
