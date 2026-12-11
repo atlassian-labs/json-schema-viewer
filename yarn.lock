@@ -308,7 +308,7 @@
     "@babel/runtime" "^7.0.0"
     "@compiled/react" "^1.0.2"
 
-"@atlaskit/icon@^37.7.0", "@atlaskit/icon@^37.7.2":
+"@atlaskit/icon@^37.7.0":
   version "37.7.2"
   resolved "https://registry.npmjs.org/@atlaskit/icon/-/icon-37.7.2.tgz#6d8943b5f1dbfccae2441144085d6afe520c845c"
   integrity sha512-O0541wAfDzqTykZFhkbb+UMepgeoxOGmfYxHoFYZULpfW+mXVW6hpey7eSNSkTcuXm9Lhavyt8YccZNmZNbA8A==
@@ -318,6 +318,17 @@
     "@atlaskit/tokens" "^18.0.0"
     "@babel/runtime" "^7.0.0"
     "@compiled/react" "^1.0.2"
+
+"@atlaskit/icon@^38.3.0":
+  version "38.3.0"
+  resolved "https://registry.yarnpkg.com/@atlaskit/icon/-/icon-38.3.0.tgz#47a39cf1822e051e0e5d2f932905f88ac4dc01ba"
+  integrity sha512-fQMM99J4fJQN+zHQ6DEtgrFxYHbP0zXSOOYC15EKIAku84x5Dyb7sCUNm4Pv5J+1dnKpUoSNDC558pymDGlhmA==
+  dependencies:
+    "@atlaskit/react-compiler-gating" "^0.2.0"
+    "@atlaskit/tile" "^5.0.0"
+    "@atlaskit/tokens" "^20.15.0"
+    "@babel/runtime" "^7.0.0"
+    "@compiled/react" "^2.0.0"
 
 "@atlaskit/interaction-context@^4.1.0":
   version "4.1.0"
@@ -623,6 +634,18 @@
     "@compiled/react" "^1.0.2"
     bind-event-listener "^3.0.0"
 
+"@atlaskit/tile@^5.0.0":
+  version "5.0.0"
+  resolved "https://registry.yarnpkg.com/@atlaskit/tile/-/tile-5.0.0.tgz#e14d8bef422c7c827ddbc2fa8d3f0dfe0b8b2e41"
+  integrity sha512-LZHzXCufzP1GlYhFtM2c1zuchdtvsMMwVKG3paC9Nf9MPlNsMbJH7RfFb2iuRc5jteD3Q5mBBNuHLsCgYmvf5A==
+  dependencies:
+    "@atlaskit/react-compiler-gating" "^0.2.0"
+    "@atlaskit/skeleton" "^4.4.0"
+    "@atlaskit/tokens" "^20.0.0"
+    "@babel/runtime" "^7.0.0"
+    "@compiled/react" "^1.0.2"
+    bind-event-listener "^3.0.0"
+
 "@atlaskit/tokens@^18.0.0", "@atlaskit/tokens@^18.1.0", "@atlaskit/tokens@^18.2.0":
   version "18.2.0"
   resolved "https://registry.npmjs.org/@atlaskit/tokens/-/tokens-18.2.0.tgz#0ddaad666658970612f6db1cf5f921347cc09e9e"
@@ -636,7 +659,7 @@
     "@babel/types" "^7.20.0"
     bind-event-listener "^3.0.0"
 
-"@atlaskit/tokens@^20.14.0", "@atlaskit/tokens@^20.15.0", "@atlaskit/tokens@^20.9.0":
+"@atlaskit/tokens@^20.0.0", "@atlaskit/tokens@^20.14.0", "@atlaskit/tokens@^20.15.0", "@atlaskit/tokens@^20.9.0":
   version "20.15.0"
   resolved "https://registry.yarnpkg.com/@atlaskit/tokens/-/tokens-20.15.0.tgz#5702303805b53bb052b6d7df5c4fd966694c1f23"
   integrity sha512-G+jxuBsAUXdJIELgU0Juf2lplZlUCU0DnSnmpD4vLbRAMwKF1XCAWKlIj1AO+wl7dlxqUiBOSs1RIt8c+DGdfQ==
