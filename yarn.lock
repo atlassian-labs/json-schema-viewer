@@ -88,22 +88,22 @@
   dependencies:
     "@babel/runtime" "^7.0.0"
 
-"@atlaskit/atlassian-navigation@^6.4.5":
-  version "6.4.5"
-  resolved "https://registry.npmjs.org/@atlaskit/atlassian-navigation/-/atlassian-navigation-6.4.5.tgz#5b69fa21e3ec57a3e6130d587ab64ae080da5377"
-  integrity sha512-g02X3M12r6ZqgXYFIjZvt6kt2JoZ4aL5K5K/vQC8xcyl8llpGJwRFGH2G5ncE6jcKO10PiiaSwgt+Rl14H7ZxQ==
+"@atlaskit/atlassian-navigation@^6.4.17":
+  version "6.4.17"
+  resolved "https://registry.yarnpkg.com/@atlaskit/atlassian-navigation/-/atlassian-navigation-6.4.17.tgz#3abaedcf83bda389e62919cc6162cdcd633d876b"
+  integrity sha512-BqOvf+P9mABIkLIMjqnErBMkgwh+8hyyn+99gneM4n/WokeUvUyb+G+NmKzUhynqX788gPXMeXKqWmn0kckAOQ==
   dependencies:
     "@atlaskit/analytics-namespaced-context" "^8.2.0"
-    "@atlaskit/button" "^25.3.0"
-    "@atlaskit/css" "1.1.4"
-    "@atlaskit/ds-lib" "^8.0.0"
-    "@atlaskit/icon" "^37.7.0"
-    "@atlaskit/logo" "^23.0.0"
-    "@atlaskit/popup" "^6.3.0"
-    "@atlaskit/primitives" "^22.5.0"
+    "@atlaskit/button" "^25.8.0"
+    "@atlaskit/css" "1.1.10"
+    "@atlaskit/ds-lib" "^9.0.0"
+    "@atlaskit/icon" "^38.3.0"
+    "@atlaskit/logo" "^23.3.0"
+    "@atlaskit/popup" "^11.1.0"
+    "@atlaskit/primitives" "^23.0.0"
     "@atlaskit/react-compiler-gating" "^0.2.0"
-    "@atlaskit/tokens" "^18.0.0"
-    "@atlaskit/tooltip" "^24.3.0"
+    "@atlaskit/tokens" "^20.15.0"
+    "@atlaskit/tooltip" "^24.4.0"
     "@atlaskit/width-detector" "^7.2.0"
     "@babel/runtime" "^7.0.0"
     "@emotion/react" "^11.7.1"
@@ -212,12 +212,12 @@
     "@atlaskit/tokens" "^20.9.0"
     "@babel/runtime" "^7.0.0"
 
-"@atlaskit/css@1.1.4", "@atlaskit/css@^1.1.0":
-  version "1.1.4"
-  resolved "https://registry.npmjs.org/@atlaskit/css/-/css-1.1.4.tgz#7fdd8df6869bec7a3515e0c93a62c713f307d113"
-  integrity sha512-T2xBXyo8oyrrgHMvjZTGPrdPoSmCTx67Z1vrwaV9c/PxuwPzMmnt/TM73mMzLr8/s09KUEG4EPMA+ioAQjNxGw==
+"@atlaskit/css@1.1.10", "@atlaskit/css@^1.1.0":
+  version "1.1.10"
+  resolved "https://registry.yarnpkg.com/@atlaskit/css/-/css-1.1.10.tgz#f3effc93e85a0beb755e496587c18b952fce091e"
+  integrity sha512-IXn/G0aoelqH4CV8wGvQb5ar0XsszWKAIQ5cq04K9TPux2VtRV/75so19z89bPBGYS6IniJ0xlNLYXp4SyMOnQ==
   dependencies:
-    "@atlaskit/tokens" "^18.0.0"
+    "@atlaskit/tokens" "^20.14.0"
     "@babel/runtime" "^7.0.0"
     "@compiled/react" "^1.0.2"
 
@@ -365,24 +365,10 @@
     bind-event-listener "^3.0.0"
     tiny-invariant "^1.2.0"
 
-"@atlaskit/logo@^23.0.0":
-  version "23.1.0"
-  resolved "https://registry.npmjs.org/@atlaskit/logo/-/logo-23.1.0.tgz#afa32d843026aa302b206558672cd1956f83ac46"
-  integrity sha512-J1h5eixFLqvsiogBhRxGK4g8J47xPe2rMJN+pqKzTTYb2jaEuFT6d2B+vvLLPCtTiaObfoSQRQuh3OL6iEuijA==
-  dependencies:
-    "@atlaskit/css" "^1.1.0"
-    "@atlaskit/ds-lib" "^8.0.0"
-    "@atlaskit/platform-feature-flags" "^2.2.0"
-    "@atlaskit/react-compiler-gating" "^0.2.0"
-    "@atlaskit/theme" "^28.2.0"
-    "@atlaskit/tokens" "^18.2.0"
-    "@babel/runtime" "^7.0.0"
-    "@compiled/react" "^1.0.2"
-
-"@atlaskit/logo@^23.3.3":
-  version "23.4.0"
-  resolved "https://registry.yarnpkg.com/@atlaskit/logo/-/logo-23.4.0.tgz#dbb60683eaaad4f84e0b58948bc3710c6c707035"
-  integrity sha512-yDPuht7qZcLpQEM3Og4+zVV2jYZG8VOq6tBPU8HpjltDLDbtz8c5KcutYiEvtnNvDcxQ20bhxwQ+MRacARoY4A==
+"@atlaskit/logo@^23.3.0", "@atlaskit/logo@^23.3.3":
+  version "23.4.1"
+  resolved "https://registry.yarnpkg.com/@atlaskit/logo/-/logo-23.4.1.tgz#d7b673b102baecd3c61b20fde48d7161db7ec83a"
+  integrity sha512-m7mAWrH56rIUvyqjt4+iJMIgPT6CutQNHqeUIgHQJLQ/61UdxHrEr+GHnOOcNOz0kfv3wiXBRkFbTnqwQ8U3dw==
   dependencies:
     "@atlaskit/css" "^1.1.0"
     "@atlaskit/ds-lib" "^9.0.0"
@@ -496,6 +482,29 @@
     "@popperjs/core" "^2.11.8"
     bind-event-listener "^3.0.0"
     react-popper "^2.3.0"
+
+"@atlaskit/popup@^11.1.0":
+  version "11.1.3"
+  resolved "https://registry.yarnpkg.com/@atlaskit/popup/-/popup-11.1.3.tgz#7961f7f97b26fa794977148d96c8df30a6cf01d6"
+  integrity sha512-UPZNX5Sd+3vxg+fVtUZUdMYXE3Tmi2SD2Ds2eg7x0JpEVTCf5sg5YzGetOwQedj0GOqXr+EzJVDoiZ3UAnEddQ==
+  dependencies:
+    "@atlaskit/css" "^1.1.0"
+    "@atlaskit/ds-lib" "^9.0.0"
+    "@atlaskit/layering" "^6.1.0"
+    "@atlaskit/motion" "^10.0.0"
+    "@atlaskit/platform-feature-flags" "^2.2.0"
+    "@atlaskit/popper" "^9.4.0"
+    "@atlaskit/portal" "^7.1.0"
+    "@atlaskit/primitives" "^23.0.0"
+    "@atlaskit/react-compiler-gating" "^0.2.0"
+    "@atlaskit/tokens" "^20.15.0"
+    "@atlaskit/top-layer" "^8.4.0"
+    "@babel/runtime" "^7.0.0"
+    "@compiled/react" "^2.0.0"
+    bind-event-listener "^3.0.0"
+    focus-trap "^2.4.5"
+    memoize-one "^6.0.0"
+    tiny-invariant "^1.2.0"
 
 "@atlaskit/popup@^6.3.0", "@atlaskit/popup@^6.3.8":
   version "6.3.8"
@@ -756,6 +765,24 @@
   version "8.4.0"
   resolved "https://registry.yarnpkg.com/@atlaskit/top-layer/-/top-layer-8.4.0.tgz#3d9930116d036ff44a12f188db09bca61ecc62ab"
   integrity sha512-L8Dc1MPwbWuYciYY6nWzHsicj4hDrTzXzfmQrot+pV2q7dZrcE63PlroOY6g74ocum9dzJv360KmtZjvk8jOeA==
+  dependencies:
+    "@atlaskit/browser-apis" "^1.2.0"
+    "@atlaskit/css" "^1.1.0"
+    "@atlaskit/ds-lib" "^9.0.0"
+    "@atlaskit/platform-feature-flags" "^2.2.0"
+    "@atlaskit/pragmatic-drag-and-drop" "^4.0.0"
+    "@atlaskit/react-compiler-gating" "^0.2.0"
+    "@atlaskit/tokens" "^20.15.0"
+    "@babel/runtime" "^7.0.0"
+    "@compiled/react" "^2.0.0"
+    bind-event-listener "^3.0.0"
+    raf-schd "^4.0.3"
+    tiny-invariant "^1.2.0"
+
+"@atlaskit/top-layer@^8.4.0":
+  version "8.4.1"
+  resolved "https://registry.yarnpkg.com/@atlaskit/top-layer/-/top-layer-8.4.1.tgz#0fa01a290509d9916cc8c10563816dc2054ffbfa"
+  integrity sha512-9cNsd0kBb9xMIfpDTKpN3knvvRPU20I8E+v+zLcsSOMUeUJVKnsdqxe97BKuzeG3GOnT1Kjp3jPZXOZpAbhyrQ==
   dependencies:
     "@atlaskit/browser-apis" "^1.2.0"
     "@atlaskit/css" "^1.1.0"
