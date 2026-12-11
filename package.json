@@ -59,7 +59,7 @@
     "@atlaskit/tabs": "^21.2.2",
     "@atlaskit/textfield": "^10.2.4",
     "@atlaskit/theme": "^28.2.2",
-    "@atlaskit/tooltip": "^24.3.4",
+    "@atlaskit/tooltip": "^24.4.8",
     "@monaco-editor/react": "4.7.0",
     "js-yaml": "5.4.2",
     "jsonpointer": "5.0.1",
