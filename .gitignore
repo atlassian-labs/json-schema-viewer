@@ -15,3 +15,6 @@ node_modules
 
 # Local Codex worktrees
 .Codex/worktrees/
+
+# Local investigation artifacts
+.investigations/
