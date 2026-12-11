@@ -1,88 +1,105 @@
-# Proposal: evaluate fragment-based schema routing
+# Proposal: configurable schema URL routing
 
-## Question
+## Open questions
 
-Should the viewer encode the schema source as a URL fragment, such as `#schema-url=https%3A%2F%2Fexample.test%2Fschema.json`, for every schema route instead of using the query parameter form, `?url=https%3A%2F%2Fexample.test%2Fschema.json`?
+### Q1. Should routing mode be selected at build time or at runtime?
 
-This proposal is to evaluate the change before deciding whether to make fragment routing canonical.
+**Why it matters:** The viewer is a static site deployed to S3 and CloudFront. The configuration mechanism determines whether changing mode requires a new build and how much deployment complexity is added.
+
+**Worked example:** If production needs query routing temporarily to diagnose source-specific traffic, a build-time setting requires rebuilding and redeploying the bundle. A runtime setting could switch modes without rebuilding, but needs a runtime configuration source that every page load can read and cache consistently.
+
+**Options:**
+
+- **A — Build-time environment setting:** Build with `SCHEMA_URL_ROUTING_MODE=fragment` or `query`, compile the selected value into the app, and use `fragment` when unset. Changing mode requires another build and deploy.
+- **B — Runtime configuration file:** Load a small deployment config file from S3, allowing operators to switch mode without rebuilding. This adds a request and requires cache and failure behavior for the config file.
+
+**Recommendation: A — Build-time environment setting.** This gives deployments a clear, reviewable choice with minimal runtime complexity. The tradeoff is that changing modes requires a build and deployment, which is acceptable for an operational routing choice.
+
+## Goal
+
+Make the schema URL carrier configurable while supporting both query and fragment routing. Use fragment routing by default to avoid varying CloudFront cache keys by schema URL and to keep full source URLs out of viewer request logs.
+
+The two generated route forms are:
+
+- **Fragment mode:** `/view/%23#schema-url=https%3A%2F%2Fexample.test%2Fschema.json`
+- **Query mode:** `/view/%23?url=https%3A%2F%2Fexample.test%2Fschema.json`
+
+This change does not aim to reduce browser request count. The potential caching benefit is fewer cache-key variants and possibly fewer origin fetches for the app shell; measure that separately from total viewer requests.
 
 ## Current behavior
 
-`src/route-path.ts` chooses the fragment form only when `shouldUseFragmentForSchemaUrl` detects a schema URL with a query string, embedded username/password, or a loopback hostname. Other schema sources use `?url=`. `src/LoadSchema.tsx` accepts both forms, preferring the query parameter when both are present. The app's tree location is in the pathname, so the hash is currently available as a carrier for the schema source. Internal navigation preserves both `location.search` and `location.hash` in `src/search-preserving-link.tsx`.
+`src/route-path.ts` currently selects the fragment form only when `shouldUseFragmentForSchemaUrl` detects a schema URL with a query string, embedded username/password, or a loopback hostname. Other schema sources use `?url=`. `src/LoadSchema.tsx` accepts both forms, preferring the query parameter if both are present. The app's tree location is in the pathname, and internal navigation preserves both `location.search` and `location.hash` in `src/search-preserving-link.tsx`.
 
-CloudFront's default cache behavior in `templates/cloudfront-site.yaml` forwards query strings. A query string is part of a CloudFront cache key when query strings are forwarded, so different `url=` values may cause otherwise identical app-shell requests to use separate cache entries. This should be confirmed against the deployed distribution's effective cache policy before drawing conclusions about origin requests or cost. CloudFront access logs include the request URI query; the app's schema URL can therefore appear in logs when it is carried in `?url=`. A URL fragment is client-side state: browsers do not send it in the HTTP request, so it is absent from CloudFront's request URI, cache key, and access log.
+CloudFront's default cache behavior in `templates/cloudfront-site.yaml` forwards query strings. When query strings are forwarded, query values can be part of the cache key, so different `url=` values may cause otherwise identical app-shell requests to use separate cache entries. Confirm the deployed distribution's effective cache policy before drawing conclusions about origin requests or cost. CloudFront access logs include the request URI query, so schema URLs carried in `?url=` may appear in those logs. Browsers do not send URL fragments in HTTP requests, so fragment-carried schema URLs are absent from the viewer request, cache key, and CloudFront access log.
 
-## Hypothesis
+## Proposed behavior
 
-Making the schema source a fragment for all viewer links could:
+- Add a build-time setting named `SCHEMA_URL_ROUTING_MODE` with supported values `fragment` and `query`.
+- Default to `fragment` when the setting is unset.
+- In fragment mode, generate all new schema routes with `#schema-url=...`.
+- In query mode, generate all new schema routes with `?url=...`.
+- Keep loading both forms in either mode so existing bookmarks and shared links remain valid. Prefer the query parameter when both are present to preserve current behavior for ambiguous legacy links.
+- Keep tree references in the pathname, as they are now. Encode and decode the schema URL as a single value in the selected carrier.
+- Do not let the mode change URL validation, localhost permission behavior, credential rejection, redirects, or schema fetching behavior.
 
-- avoid placing schema source URLs in CloudFront query logs;
-- avoid `url=` creating distinct cache keys for viewer shell requests, potentially improving cache reuse and reducing origin fetches;
-- leave the number of browser-to-CloudFront page requests unchanged by itself. A fragment change does not remove document, JavaScript, stylesheet, or favicon requests.
-
-These benefits are hypotheses until verified against the active CloudFront configuration and representative access logs. Fragment routing also makes the schema source invisible to server-side routing and edge rules, which may be useful for privacy but would remove a source of operational visibility.
-
-## Options
-
-1. **Keep the current mixed behavior.** Lowest compatibility risk. Continue using query strings for ordinary URLs and fragments for URLs that need special encoding or should not enter the query string.
-2. **Make fragments canonical, retain query compatibility.** Generate all new viewer links with `#schema-url=...`; continue reading legacy `?url=` links. This is the main option to prototype and measure.
-3. **Keep query routing and adjust caching/logging.** If cache fragmentation is the only measured cost, configure the cache policy to exclude the schema-source query parameter from the cache key or redact/restrict query logging, while preserving server visibility where needed. Validate CloudFront behavior carefully before changing a production policy.
+Query mode deliberately restores server-visible source URLs and may create distinct cache keys. It is an operator-selected compatibility and diagnostic mode, not the default. Fragment mode does not conceal the URL from the person using the browser: it remains visible in the address bar, browser history, copied links, and client-side code.
 
 ## Evaluation plan
 
 ### 1. Verify infrastructure behavior
 
 - Inspect the deployed CloudFront distribution's effective cache policy and confirm whether query values are part of the cache key and forwarded to S3.
-- Establish whether requests for `/view/...` currently have materially different cache-hit ratios or origin-fetch rates by `url=` value. Separate viewer request counts from origin requests and bytes; a cache-key change may affect the latter without changing total viewer request count.
-- Confirm the access-log fields, retention, and access controls for the active log bucket. Determine whether query strings are currently stored and who can read them.
+- Establish whether `/view/...` requests currently have materially different cache-hit ratios or origin-fetch rates by `url=` value. Separate viewer request counts from origin requests and bytes; cache-key changes may affect the latter without changing total viewer request count.
+- Confirm the access-log fields, retention, and access controls for the active log bucket. Determine whether query strings are stored and who can read them.
 
-### 2. Prototype route encoding without removing compatibility
+### 2. Verify both configured modes
 
-- Change generated routes in a prototype to put every schema source in `#schema-url=...`.
-- Keep parsing both `?url=` and `#schema-url=` during evaluation. Define precedence explicitly; retain current query-first behavior for ambiguous legacy URLs unless tests show a better migration rule.
-- Preserve the current safeguards for credential-bearing, query-bearing, and localhost URLs. Confirm that localhost permission state still works when the route is copied or reloaded; today the permission is transient navigation state, so a copied link must not silently gain that permission.
-- Exercise links for ordinary HTTPS URLs, URLs with query parameters, loopback sources, external references, and schema routes that navigate among properties and definitions. Check direct loads, refresh, browser back/forward, copied bookmarks, and links opened in a new tab.
-- Check interactions with the browser hash and client router, including percent encoding, `+`, `#`, `&`, Unicode, and long schema URLs. Ensure the schema URL's own query is preserved and the tree pointer remains represented by the pathname.
+- Build once with `SCHEMA_URL_ROUTING_MODE=fragment`, once with `SCHEMA_URL_ROUTING_MODE=query`, and once with the setting omitted. Confirm the omitted setting behaves exactly like fragment mode.
+- Confirm that each mode generates its selected carrier for ordinary HTTPS schema URLs and that the parser still loads links from either carrier.
+- Exercise schema sources with query parameters, loopback hosts, and external references. Verify percent encoding for `+`, `#`, `&`, Unicode, and long URLs.
+- Check direct loads, refresh, browser back/forward, copied bookmarks, links opened in a new tab, and navigation between properties and definitions.
+- Confirm localhost permission remains transient and is not granted just because a copied URL is opened. Confirm credential-bearing URLs remain rejected.
+- Ensure the schema tree pointer remains represented by the pathname and is not confused with `#schema-url`.
 
 ### 3. Compare measurable outcomes
 
-Use matched time windows before and after a small rollout, and record:
+Use matched time windows before and after enabling fragment mode, and record:
 
-- viewer request count and bytes downloaded (expected to remain broadly unchanged);
-- CloudFront cache-hit ratio, origin request count, and origin bytes for the app shell and `/view/...` requests;
-- cache entries or cache misses associated with distinct schema URLs, if available from logs or a controlled test;
+- viewer request count and bytes downloaded, expected to remain broadly unchanged;
+- CloudFront cache-hit ratio, origin request count, and origin bytes for app-shell and `/view/...` requests;
+- cache misses or entries associated with distinct schema URLs, if available from logs or a controlled test;
 - the number of logged query strings containing schema URLs before and after;
 - successful schema loads, navigation failures, and reports of broken old links.
 
-Do not interpret a fall in logged schema URLs as a fall in incoming traffic. Fragment contents are not visible to CloudFront by design. If source-specific traffic diagnosis is still needed, decide whether to collect an explicit, privacy-reviewed client-side event with a hostname-only or category-level value rather than restoring full source URLs to access logs.
+Do not interpret a fall in logged schema URLs as a fall in incoming traffic. Fragment contents are not visible to CloudFront by design. If source-specific traffic diagnosis is still needed in fragment mode, decide whether client-side telemetry using hostname-only or category-level values can meet the need without logging full URLs or secrets.
 
-## Decision criteria
+## Success criteria
 
-Adopt canonical fragment routing if all of the following are true:
-
-- direct route loads, navigation, browser history, and legacy `?url=` links work reliably;
-- cache measurements show a meaningful reduction in origin fetches or an operational benefit from fewer cache-key variants, **or** removing full schema URLs from infrastructure logs is a sufficient privacy improvement;
-- losing raw schema source URLs in CloudFront logs is acceptable for diagnosis and security operations;
-- any needed source-level analytics can be met without retaining full URLs or secrets.
-
-Keep the current mixed behavior if cache reuse does not materially improve and access-log visibility remains necessary, or if fragment/router compatibility is unreliable. Consider changing only the cache policy if that addresses the measured cache issue without changing public links.
+- Both configured modes generate working routes, and both modes continue to load legacy links from either carrier.
+- An unset setting selects fragment mode.
+- Direct loading, navigation, browser history, and localhost safeguards work in either mode.
+- Fragment mode removes schema source values from viewer query logs and avoids query-driven cache-key variation for those values.
+- Measurements show whether fragment mode improves cache reuse or origin request volume. Do not claim a viewer request-count reduction from this routing change.
+- Operators can select query mode through the documented build setting when server-visible source URLs are needed for a specific deployment.
 
 ## Risks and tradeoffs
 
-- **Reduced observability:** CloudFront, S3 origins, and edge functions cannot inspect the fragment. Rules, metrics, or diagnostics that depend on the source URL in the request query will no longer see it.
+- **Reduced observability in the default mode:** CloudFront, S3 origins, and edge functions cannot inspect fragments. Rules, metrics, or diagnostics that depend on the source URL in the request query will not see it.
 - **Compatibility and sharing:** Old bookmarks and third-party links must continue to load. Any external tooling that reads `?url=` may need migration time.
-- **Browser history and router behavior:** The hash is now used for schema-source state. Future features that use URL fragments for anchors or routing must account for the `schema-url` fragment format.
-- **Privacy is not complete secrecy:** The schema URL remains visible in the browser address bar, browser history, copied links, and client-side code. Fragment routing only keeps it out of the HTTP request to this viewer and its infrastructure logs.
-- **No direct request-count reduction:** Fragment routing by itself does not reduce page or asset requests. The favicon reduction proposal addresses that separate request pattern.
+- **Browser history and router behavior:** The hash carries schema-source state. Future features that use URL fragments for anchors or routing must account for the `schema-url` format.
+- **Privacy is not complete secrecy:** Fragment routing only keeps the source URL out of this viewer's HTTP request and its infrastructure logs; it remains in the browser and may be shared by the user.
+- **No direct request-count reduction:** Fragment routing does not remove document, script, stylesheet, or favicon requests. The favicon reduction proposal addresses that separate pattern.
 - **Cache behavior requires validation:** CloudFront configuration and deployed policy may differ from the repository template. Measure origin requests and cache hits rather than inferring cost from viewer request counts alone.
+- **Configuration drift:** The deployed bundle's selected mode should be identifiable from build/deployment metadata so operators know whether query mode is active.
 
 ## Suggested rollout
 
 1. Record baseline cache and logging measurements and verify the live cache policy.
-2. Implement fragment output behind a reversible setting or a small, clearly scoped prototype while retaining both input formats.
-3. Run routing compatibility checks and compare production or staging cache behavior over matched periods.
-4. Decide from the criteria above; if adopted, document the canonical link format and the legacy compatibility window before considering removal of query parsing.
+2. Implement the build-time setting with fragment as the default and retain parsing for both URL formats.
+3. Verify both build configurations and the unset default, then test routing compatibility.
+4. Deploy fragment mode and compare cache behavior over matched periods.
+5. Document how to build in query mode, why it may be useful, and that it exposes schema URLs to request logging and query-based cache variation.
 
 ## Scope
 
-This proposal does not change the route implementation, CloudFront configuration, log retention, or client-side analytics. It asks for evidence on those tradeoffs before selecting a routing format.
+This proposal covers route generation mode, compatibility parsing, and evaluation. It does not change CloudFront configuration, log retention, client-side analytics, or the schema-fetching security policy.
