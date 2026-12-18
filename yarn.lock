@@ -331,14 +331,7 @@
     "@babel/runtime" "^7.0.0"
     "@compiled/react" "^2.0.0"
 
-"@atlaskit/interaction-context@^4.1.0":
-  version "4.1.0"
-  resolved "https://registry.npmjs.org/@atlaskit/interaction-context/-/interaction-context-4.1.0.tgz#fff1a93908ded5c0727816579c5db1505d706b31"
-  integrity sha512-dgi1J2MqewK4h9asP8CcVJoqIuZPDPUVAQVDtRoLWy0/o7FAywMhzJI1sh7wOVtO8QkQ2Cm11hSROtWbk/ufBA==
-  dependencies:
-    "@babel/runtime" "^7.0.0"
-
-"@atlaskit/interaction-context@^4.3.0":
+"@atlaskit/interaction-context@^4.1.0", "@atlaskit/interaction-context@^4.3.0":
   version "4.3.1"
   resolved "https://registry.yarnpkg.com/@atlaskit/interaction-context/-/interaction-context-4.3.1.tgz#3ec80977321b1957e5436a692ab1a99a855fbeca"
   integrity sha512-lIq+8FyEOZbBvOZpMRj2FOloAFK+kCQQKOBfgiAl2J/fqpCZthCAj9J+xswaAhXzI3rXP+2PRbdVgiXyZzDSVQ==
@@ -595,16 +588,16 @@
     "@babel/runtime" "^7.0.0"
     "@compiled/react" "^1.0.2"
 
-"@atlaskit/spinner@^20.4.0", "@atlaskit/spinner@^20.4.2":
-  version "20.4.2"
-  resolved "https://registry.npmjs.org/@atlaskit/spinner/-/spinner-20.4.2.tgz#ebfb21e04c6a5239db65fa354d2a0c7f9f34f3ba"
-  integrity sha512-HVlSexJwWDbP2opYRcTVMiqFcarld0oXnF977n+CLUUL3tz08eqPBCzXBl0ByaA0s7fDv0fbyaLuPwugfs8i4g==
+"@atlaskit/spinner@^20.4.0", "@atlaskit/spinner@^20.4.5":
+  version "20.4.5"
+  resolved "https://registry.yarnpkg.com/@atlaskit/spinner/-/spinner-20.4.5.tgz#37267e0c3e707d0534740dba332524e61a4b0d66"
+  integrity sha512-22BiR6arm6LqzuHGaRRYl3+INyyoXrC7Rc2av+HMZ38GK+ufpFVuKIYZtxQDzfbQK1+gqyQSuYCck4Xm4CoRTw==
   dependencies:
-    "@atlaskit/interaction-context" "^4.1.0"
+    "@atlaskit/interaction-context" "^4.3.0"
     "@atlaskit/react-compiler-gating" "^0.2.0"
-    "@atlaskit/tokens" "^18.0.0"
+    "@atlaskit/tokens" "^20.15.0"
     "@babel/runtime" "^7.0.0"
-    "@compiled/react" "^1.0.2"
+    "@compiled/react" "^2.0.0"
 
 "@atlaskit/table@^1.3.6":
   version "1.3.6"
