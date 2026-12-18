@@ -606,10 +606,10 @@
     "@babel/runtime" "^7.0.0"
     "@compiled/react" "^1.0.2"
 
-"@atlaskit/table@^1.3.6":
-  version "1.3.6"
-  resolved "https://registry.yarnpkg.com/@atlaskit/table/-/table-1.3.6.tgz#203a547b3ab4f7b01f62598969a9a916bc84c9bf"
-  integrity sha512-1YltIkfhexp91QDwJKH5kdXCHRfQHF2D97FwbQnkoep7T21DItDAP3iXF6bhe8quU/Ku/IvKP9nC6cXsibPtww==
+"@atlaskit/table@^1.3.8":
+  version "1.3.8"
+  resolved "https://registry.yarnpkg.com/@atlaskit/table/-/table-1.3.8.tgz#224243a7c381eff938be56f84e1e2bc79c20dd82"
+  integrity sha512-wR/F8bOnZYWMKoJIYX5ZAIYfLd4dla71F4XX0mAEIzwQtXOCsfMLLU54cWXmcvV5Gqn/n/NnW1hXRfifWNQuSg==
   dependencies:
     "@atlaskit/button" "^25.8.0"
     "@atlaskit/checkbox" "^19.3.0"
