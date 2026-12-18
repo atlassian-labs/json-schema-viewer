@@ -122,10 +122,10 @@
     "@babel/runtime" "^7.0.0"
     "@compiled/react" "^1.0.2"
 
-"@atlaskit/breadcrumbs@^17.8.9":
-  version "17.8.9"
-  resolved "https://registry.yarnpkg.com/@atlaskit/breadcrumbs/-/breadcrumbs-17.8.9.tgz#74f50f623175d6ff995791809f57efb592b98890"
-  integrity sha512-9I7eUoxuCpp4f+KjMiiXXEbC0Xz5j5ByUiFNbAS5uMn/qHrqnw4Vwc0sal3pzzZNkMOV2FCdMWgra4MbsUp++A==
+"@atlaskit/breadcrumbs@^17.8.10":
+  version "17.8.10"
+  resolved "https://registry.yarnpkg.com/@atlaskit/breadcrumbs/-/breadcrumbs-17.8.10.tgz#df92dfe23c72586b95654b1a2525356318d7c5cd"
+  integrity sha512-JJhrNNWUAT5gr/j2pySukCyE1K2PELDoRZbs3yG3rDVgtarkAYsYspVtZ8z4GISEkpht3PU7UTBAP6pu7d6a7Q==
   dependencies:
     "@atlaskit/analytics-next" "^12.6.0"
     "@atlaskit/browser-apis" "^1.2.0"
