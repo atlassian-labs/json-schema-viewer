@@ -150,7 +150,7 @@
   dependencies:
     "@babel/runtime" "^7.0.0"
 
-"@atlaskit/button@^25.3.0", "@atlaskit/button@^25.3.5", "@atlaskit/button@^25.8.0":
+"@atlaskit/button@^25.3.5", "@atlaskit/button@^25.8.0":
   version "25.8.6"
   resolved "https://registry.yarnpkg.com/@atlaskit/button/-/button-25.8.6.tgz#23782b9544ed0b3f0a528d1a36a3c14902578d08"
   integrity sha512-NR1za1PincLDkKSMnfysS3DnY5EK2gXWfqZQBXprHKgZ0n39NYT/1PzYtVmn24k7pnz0lctZRbhdju4WrzFT+g==
@@ -263,19 +263,19 @@
     bind-event-listener "^3.0.0"
     tiny-invariant "^1.2.0"
 
-"@atlaskit/empty-state@^12.2.2":
-  version "12.2.2"
-  resolved "https://registry.npmjs.org/@atlaskit/empty-state/-/empty-state-12.2.2.tgz#222134709f5c1928b91e7b4c274e7325856a52ee"
-  integrity sha512-VHXch8t/1zn1mWIRF5texk45mLY96bKrs8jd69qou8a3uVk1Bbs47WFf9bt5DvlZJRm0Jm0URRAShZb96kzJoA==
+"@atlaskit/empty-state@^12.2.5":
+  version "12.2.5"
+  resolved "https://registry.yarnpkg.com/@atlaskit/empty-state/-/empty-state-12.2.5.tgz#682fbd1e371978af7b3039eecffa69364b40a5d3"
+  integrity sha512-jRld2evFOLPUqP92eM1NxXj8jE0maCCj1KUdv1ws57OHCO/oCei4iRgrTQgf37qFMY0d/uiozZSwPadCEAxAGQ==
   dependencies:
-    "@atlaskit/button" "^25.3.0"
-    "@atlaskit/heading" "^7.2.0"
-    "@atlaskit/primitives" "^22.5.0"
+    "@atlaskit/button" "^25.8.0"
+    "@atlaskit/heading" "^8.0.0"
+    "@atlaskit/primitives" "^23.0.0"
     "@atlaskit/react-compiler-gating" "^0.2.0"
     "@atlaskit/spinner" "^20.4.0"
-    "@atlaskit/tokens" "^18.0.0"
+    "@atlaskit/tokens" "^20.15.0"
     "@babel/runtime" "^7.0.0"
-    "@compiled/react" "^1.0.2"
+    "@compiled/react" "^2.0.0"
 
 "@atlaskit/feature-gate-js-client@^6.0.0":
   version "6.0.2"
@@ -298,16 +298,16 @@
     "@babel/runtime" "^7.0.0"
     "@emotion/react" "^11.7.1"
 
-"@atlaskit/heading@^7.2.0":
-  version "7.2.2"
-  resolved "https://registry.npmjs.org/@atlaskit/heading/-/heading-7.2.2.tgz#fdd0db59db780801b44fd3618e60bdc387e52551"
-  integrity sha512-UwgIiT7nEgmoJkiVq3mhzeoGbMy9Hd9VIsB9sIIZ7jMBf93Of7iBQNMPAqawJmDYZVERuFHQeLOJiwTDabbdgg==
+"@atlaskit/heading@^8.0.0":
+  version "8.0.1"
+  resolved "https://registry.yarnpkg.com/@atlaskit/heading/-/heading-8.0.1.tgz#6ef9d977a11c6bb4216699c76192cc0d657e5511"
+  integrity sha512-73wHM7N8L5HXJOBy0zaOoDLqXx7LDMcI3/RxxgTjMyXA46fg4Raz8HGi+mGxw/KE6KQFkbRr5Myje2TchSZOPw==
   dependencies:
-    "@atlaskit/primitives" "^22.5.0"
+    "@atlaskit/primitives" "^23.0.0"
     "@atlaskit/react-compiler-gating" "^0.2.0"
-    "@atlaskit/tokens" "^18.0.0"
+    "@atlaskit/tokens" "^20.15.0"
     "@babel/runtime" "^7.0.0"
-    "@compiled/react" "^1.0.2"
+    "@compiled/react" "^2.0.0"
 
 "@atlaskit/icon@^37.7.0":
   version "37.7.2"
