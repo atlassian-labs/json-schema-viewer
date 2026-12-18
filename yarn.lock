@@ -88,17 +88,17 @@
   dependencies:
     "@babel/runtime" "^7.0.0"
 
-"@atlaskit/atlassian-navigation@^6.4.17":
-  version "6.4.17"
-  resolved "https://registry.yarnpkg.com/@atlaskit/atlassian-navigation/-/atlassian-navigation-6.4.17.tgz#3abaedcf83bda389e62919cc6162cdcd633d876b"
-  integrity sha512-BqOvf+P9mABIkLIMjqnErBMkgwh+8hyyn+99gneM4n/WokeUvUyb+G+NmKzUhynqX788gPXMeXKqWmn0kckAOQ==
+"@atlaskit/atlassian-navigation@^6.4.18":
+  version "6.4.18"
+  resolved "https://registry.yarnpkg.com/@atlaskit/atlassian-navigation/-/atlassian-navigation-6.4.18.tgz#83893582dc7da5767deeab1003c2be468bd09023"
+  integrity sha512-noj399aWFphaUAVR7GB04Dr+4+4DO6Gz7y7QDxNCMnxkd24IwVZVgFMTxmMroxzJcPaXZNb3GxGXNwEOZa7gcw==
   dependencies:
     "@atlaskit/analytics-namespaced-context" "^8.2.0"
     "@atlaskit/button" "^25.8.0"
     "@atlaskit/css" "1.1.10"
     "@atlaskit/ds-lib" "^9.0.0"
     "@atlaskit/icon" "^38.3.0"
-    "@atlaskit/logo" "^23.3.0"
+    "@atlaskit/logo" "^23.4.0"
     "@atlaskit/popup" "^11.1.0"
     "@atlaskit/primitives" "^23.0.0"
     "@atlaskit/react-compiler-gating" "^0.2.0"
@@ -365,7 +365,7 @@
     bind-event-listener "^3.0.0"
     tiny-invariant "^1.2.0"
 
-"@atlaskit/logo@^23.3.0", "@atlaskit/logo@^23.3.3":
+"@atlaskit/logo@^23.3.3", "@atlaskit/logo@^23.4.0":
   version "23.4.1"
   resolved "https://registry.yarnpkg.com/@atlaskit/logo/-/logo-23.4.1.tgz#d7b673b102baecd3c61b20fde48d7161db7ec83a"
   integrity sha512-m7mAWrH56rIUvyqjt4+iJMIgPT6CutQNHqeUIgHQJLQ/61UdxHrEr+GHnOOcNOz0kfv3wiXBRkFbTnqwQ8U3dw==
