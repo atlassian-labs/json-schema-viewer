@@ -49,7 +49,7 @@
     "@atlaskit/button": "^25.3.5",
     "@atlaskit/code": "^20.1.0",
     "@atlaskit/css-reset": "^8.4.10",
-    "@atlaskit/empty-state": "^12.2.2",
+    "@atlaskit/empty-state": "^12.2.5",
     "@atlaskit/icon": "^38.3.0",
     "@atlaskit/logo": "^23.3.3",
     "@atlaskit/lozenge": "^15.4.3",
