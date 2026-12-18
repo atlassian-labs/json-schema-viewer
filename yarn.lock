@@ -1098,7 +1098,7 @@
   dependencies:
     "@babel/helper-plugin-utils" "^7.29.17"
 
-"@babel/plugin-transform-async-generator-functions@^7.29.17", "@babel/plugin-transform-async-generator-functions@^7.29.18":
+"@babel/plugin-transform-async-generator-functions@^7.29.18":
   version "7.29.18"
   resolved "https://registry.yarnpkg.com/@babel/plugin-transform-async-generator-functions/-/plugin-transform-async-generator-functions-7.29.18.tgz#3b2f57a2394f418ab0cde39746c83ad9cdd65d22"
   integrity sha512-FmIE84THKR/SSTQ5sJq+YyhjN4JOqJEJcPIEFIrigWc2qUnmH/PeCqNxkGWGbD6Zm9gUx7OvVSW73E0Mz2UYSA==
@@ -1123,7 +1123,7 @@
   dependencies:
     "@babel/helper-plugin-utils" "^7.29.17"
 
-"@babel/plugin-transform-block-scoping@^7.29.17", "@babel/plugin-transform-block-scoping@^7.29.20":
+"@babel/plugin-transform-block-scoping@^7.29.20":
   version "7.29.20"
   resolved "https://registry.yarnpkg.com/@babel/plugin-transform-block-scoping/-/plugin-transform-block-scoping-7.29.20.tgz#dae644826207e2b4e65d6b9506ad762a310f64d2"
   integrity sha512-IEEKxosWb6hbCoEY52Sgi/w1dX+g4d2c4PLMKYZenAUlExN7fj0b3/A004Zt+DWQey8qkKw1JmkrKSh/QY70/Q==
@@ -1146,7 +1146,7 @@
     "@babel/helper-create-class-features-plugin" "^7.29.17"
     "@babel/helper-plugin-utils" "^7.29.17"
 
-"@babel/plugin-transform-classes@^7.29.17", "@babel/plugin-transform-classes@^7.29.20":
+"@babel/plugin-transform-classes@^7.29.20":
   version "7.29.20"
   resolved "https://registry.yarnpkg.com/@babel/plugin-transform-classes/-/plugin-transform-classes-7.29.20.tgz#d1b60ede1b598b314bdf3383532c95c044d89e22"
   integrity sha512-SBsHKsSl3O76My1ANc0xhNeSX8Dy3W5ahbC8I7yX1shnJLz3JUwFB4ivl0uBF79BvcnKzb3c0h5ddhIkx5LXrQ==
@@ -1303,7 +1303,7 @@
     "@babel/helper-module-transforms" "^7.29.17"
     "@babel/helper-plugin-utils" "^7.29.17"
 
-"@babel/plugin-transform-modules-systemjs@^7.29.17", "@babel/plugin-transform-modules-systemjs@^7.29.18":
+"@babel/plugin-transform-modules-systemjs@^7.29.18":
   version "7.29.18"
   resolved "https://registry.yarnpkg.com/@babel/plugin-transform-modules-systemjs/-/plugin-transform-modules-systemjs-7.29.18.tgz#82494b9b802b05ac5312db969c9bd810f444c7ab"
   integrity sha512-fRkWwYVIEa+eoAX/UX7y6zDAec+0tr2kXWSM9/D3CwhGalFWT35PB0Xa/mwD9L6QJTUJDmCC1yAJO41b/CiieQ==
@@ -1448,7 +1448,7 @@
     "@babel/helper-annotate-as-pure" "^7.29.17"
     "@babel/helper-plugin-utils" "^7.29.17"
 
-"@babel/plugin-transform-regenerator@^7.29.17", "@babel/plugin-transform-regenerator@^7.29.20":
+"@babel/plugin-transform-regenerator@^7.29.20":
   version "7.29.20"
   resolved "https://registry.yarnpkg.com/@babel/plugin-transform-regenerator/-/plugin-transform-regenerator-7.29.20.tgz#56419a844ddf0a112e493acb0cd76c90eae708bc"
   integrity sha512-B6MTDbHfw5F3dEHldAQkziR+YJxnYzBGvbf4BoYMo+f/Vr8uih9HdcjkPwbJ/FV/I47C78AaJ/1Utjgj9hEqMw==
@@ -1456,7 +1456,7 @@
     "@babel/helper-plugin-utils" "^7.29.17"
     "@babel/traverse" "^7.29.20"
 
-"@babel/plugin-transform-regexp-modifiers@^7.29.17", "@babel/plugin-transform-regexp-modifiers@^7.29.20":
+"@babel/plugin-transform-regexp-modifiers@^7.29.20":
   version "7.29.20"
   resolved "https://registry.yarnpkg.com/@babel/plugin-transform-regexp-modifiers/-/plugin-transform-regexp-modifiers-7.29.20.tgz#c47ef40300e861c4a0d65a699b56b1a3fe4b281b"
   integrity sha512-FwsjcZsaVgwVVLyetX26KngMTjyLvArd8xIAihs7dv3KIVFDRgzdbZe8p9MnrXYmUYPqG5T6LnGgq8hdiZKZmQ==
@@ -1490,7 +1490,7 @@
   dependencies:
     "@babel/helper-plugin-utils" "^7.29.17"
 
-"@babel/plugin-transform-spread@^7.29.17", "@babel/plugin-transform-spread@^7.29.18":
+"@babel/plugin-transform-spread@^7.29.18":
   version "7.29.18"
   resolved "https://registry.yarnpkg.com/@babel/plugin-transform-spread/-/plugin-transform-spread-7.29.18.tgz#43ea04206be5b2d14c0cc7ef790415791be89bbf"
   integrity sha512-4t2nkS2tRkNVCHHrSmQggQ57V3NSAvu+I+uVaxsSi5rhVYDwP+YV3JQxq6LcZ71awE0s4qB4mAliDqLRDjeUaw==
@@ -1530,7 +1530,7 @@
     "@babel/helper-skip-transparent-expression-wrappers" "^7.29.17"
     "@babel/plugin-syntax-typescript" "^7.29.17"
 
-"@babel/plugin-transform-unicode-escapes@^7.29.17", "@babel/plugin-transform-unicode-escapes@^7.29.20":
+"@babel/plugin-transform-unicode-escapes@^7.29.20":
   version "7.29.20"
   resolved "https://registry.yarnpkg.com/@babel/plugin-transform-unicode-escapes/-/plugin-transform-unicode-escapes-7.29.20.tgz#1a1c6daf859bbd6a57b910d336b89052d534666c"
   integrity sha512-GM/7Ppgmn6wsxfKcjgkVMOt8MA+V18XxqbIzCoBzN1c9D/s4YWZaPo9H3yz7EpaH/86uZCAy15P+y71zxsjuxA==
@@ -1561,84 +1561,7 @@
     "@babel/helper-create-regexp-features-plugin" "^7.29.17"
     "@babel/helper-plugin-utils" "^7.29.17"
 
-"@babel/preset-env@7.29.17":
-  version "7.29.17"
-  resolved "https://registry.yarnpkg.com/@babel/preset-env/-/preset-env-7.29.17.tgz#933b0b34e342e57fea01fdcaf34950df35787cb3"
-  integrity sha512-LQ72QZm7CZDM/jFE+iDkREhftXu1RIMYz3XZ0W47bgemlfp9vYlLIu/22LE/FwOopTSOIqMheuOgwMlxD/TI/Q==
-  dependencies:
-    "@babel/compat-data" "^7.29.17"
-    "@babel/helper-compilation-targets" "^7.29.17"
-    "@babel/helper-plugin-utils" "^7.29.17"
-    "@babel/helper-validator-option" "^7.29.17"
-    "@babel/plugin-bugfix-firefox-class-in-computed-class-key" "^7.29.17"
-    "@babel/plugin-bugfix-safari-class-field-initializer-scope" "^7.29.17"
-    "@babel/plugin-bugfix-safari-id-destructuring-collision-in-function-expression" "^7.29.17"
-    "@babel/plugin-bugfix-safari-rest-destructuring-rhs-array" "^7.29.17"
-    "@babel/plugin-bugfix-v8-spread-parameters-in-optional-chaining" "^7.29.17"
-    "@babel/plugin-bugfix-v8-static-class-fields-redefine-readonly" "^7.29.17"
-    "@babel/plugin-proposal-private-property-in-object" "7.21.0-placeholder-for-preset-env.2"
-    "@babel/plugin-syntax-import-assertions" "^7.29.17"
-    "@babel/plugin-syntax-import-attributes" "^7.29.17"
-    "@babel/plugin-syntax-unicode-sets-regex" "^7.18.6"
-    "@babel/plugin-transform-arrow-functions" "^7.29.17"
-    "@babel/plugin-transform-async-generator-functions" "^7.29.17"
-    "@babel/plugin-transform-async-to-generator" "^7.29.17"
-    "@babel/plugin-transform-block-scoped-functions" "^7.29.17"
-    "@babel/plugin-transform-block-scoping" "^7.29.17"
-    "@babel/plugin-transform-class-properties" "^7.29.17"
-    "@babel/plugin-transform-class-static-block" "^7.29.17"
-    "@babel/plugin-transform-classes" "^7.29.17"
-    "@babel/plugin-transform-computed-properties" "^7.29.17"
-    "@babel/plugin-transform-destructuring" "^7.29.17"
-    "@babel/plugin-transform-dotall-regex" "^7.29.17"
-    "@babel/plugin-transform-duplicate-keys" "^7.29.17"
-    "@babel/plugin-transform-duplicate-named-capturing-groups-regex" "^7.29.17"
-    "@babel/plugin-transform-dynamic-import" "^7.29.17"
-    "@babel/plugin-transform-explicit-resource-management" "^7.29.17"
-    "@babel/plugin-transform-exponentiation-operator" "^7.29.17"
-    "@babel/plugin-transform-export-namespace-from" "^7.29.17"
-    "@babel/plugin-transform-for-of" "^7.29.17"
-    "@babel/plugin-transform-function-name" "^7.29.17"
-    "@babel/plugin-transform-json-strings" "^7.29.17"
-    "@babel/plugin-transform-literals" "^7.29.17"
-    "@babel/plugin-transform-logical-assignment-operators" "^7.29.17"
-    "@babel/plugin-transform-member-expression-literals" "^7.29.17"
-    "@babel/plugin-transform-modules-amd" "^7.29.17"
-    "@babel/plugin-transform-modules-commonjs" "^7.29.17"
-    "@babel/plugin-transform-modules-systemjs" "^7.29.17"
-    "@babel/plugin-transform-modules-umd" "^7.29.17"
-    "@babel/plugin-transform-named-capturing-groups-regex" "^7.29.17"
-    "@babel/plugin-transform-new-target" "^7.29.17"
-    "@babel/plugin-transform-nullish-coalescing-operator" "^7.29.17"
-    "@babel/plugin-transform-numeric-separator" "^7.29.17"
-    "@babel/plugin-transform-object-rest-spread" "^7.29.17"
-    "@babel/plugin-transform-object-super" "^7.29.17"
-    "@babel/plugin-transform-optional-catch-binding" "^7.29.17"
-    "@babel/plugin-transform-optional-chaining" "^7.29.17"
-    "@babel/plugin-transform-parameters" "^7.29.17"
-    "@babel/plugin-transform-private-methods" "^7.29.17"
-    "@babel/plugin-transform-private-property-in-object" "^7.29.17"
-    "@babel/plugin-transform-property-literals" "^7.29.17"
-    "@babel/plugin-transform-regenerator" "^7.29.17"
-    "@babel/plugin-transform-regexp-modifiers" "^7.29.17"
-    "@babel/plugin-transform-reserved-words" "^7.29.17"
-    "@babel/plugin-transform-shorthand-properties" "^7.29.17"
-    "@babel/plugin-transform-spread" "^7.29.17"
-    "@babel/plugin-transform-sticky-regex" "^7.29.17"
-    "@babel/plugin-transform-template-literals" "^7.29.17"
-    "@babel/plugin-transform-typeof-symbol" "^7.29.17"
-    "@babel/plugin-transform-unicode-escapes" "^7.29.17"
-    "@babel/plugin-transform-unicode-property-regex" "^7.29.17"
-    "@babel/plugin-transform-unicode-regex" "^7.29.17"
-    "@babel/plugin-transform-unicode-sets-regex" "^7.29.17"
-    "@babel/preset-modules" "0.1.6-no-external-plugins"
-    babel-plugin-polyfill-corejs2 "^0.4.15"
-    babel-plugin-polyfill-corejs3 "^0.14.0"
-    babel-plugin-polyfill-regenerator "^0.6.6"
-    core-js-compat "^3.48.0"
-    semver "^6.3.1"
-
-"@babel/preset-env@^7.24.4":
+"@babel/preset-env@7.29.20", "@babel/preset-env@^7.24.4":
   version "7.29.20"
   resolved "https://registry.yarnpkg.com/@babel/preset-env/-/preset-env-7.29.20.tgz#e187be392bd6bfe48aed99fd8c6f006b32b8502a"
   integrity sha512-e/MmiYoNsNTBIZ0OWxfcWAuU0FD6sWpDlRjaW/9m/jR6D3ta+/0oXoltKQv84J4kJ5RuNe+sfJgLivXO8mhqNw==
