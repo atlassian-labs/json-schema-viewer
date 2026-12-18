@@ -187,18 +187,18 @@
     "@babel/runtime" "^7.0.0"
     "@compiled/react" "^2.0.0"
 
-"@atlaskit/code@^19.2.4":
-  version "19.2.4"
-  resolved "https://registry.npmjs.org/@atlaskit/code/-/code-19.2.4.tgz#73b9ae5a27a04829985665866a9a58837c322a8b"
-  integrity sha512-Rgop5rX9kDuAqziHia+ESb8RzWPNtbmtemejbZeannr5qE3IaEVsCK1C3F01bG5msGZl38+A3JHAlIu5smfSgg==
+"@atlaskit/code@^20.1.0":
+  version "20.1.0"
+  resolved "https://registry.yarnpkg.com/@atlaskit/code/-/code-20.1.0.tgz#cabb93153ffc1d44dec182237cbb75b3ea941930"
+  integrity sha512-ObJml1Iyd90msicP/Xixbem2QPZGsMOXO+XCMunrndLzgIc6zDAY79rwEIslwqHMA6Y8tkdM97eKYH7b+KBCqw==
   dependencies:
     "@atlaskit/platform-feature-flags" "^2.2.0"
     "@atlaskit/react-compiler-gating" "^0.2.0"
-    "@atlaskit/tokens" "^18.0.0"
-    "@atlaskit/tooltip" "^24.3.0"
+    "@atlaskit/tokens" "^20.15.0"
+    "@atlaskit/tooltip" "^24.4.0"
     "@atlaskit/visually-hidden" "^4.4.0"
     "@babel/runtime" "^7.0.0"
-    "@compiled/react" "^1.0.2"
+    "@compiled/react" "^2.0.0"
     bind-event-listener "^3.0.0"
     memoize-one "^6.0.0"
     raf-schd "^4.0.3"
@@ -703,7 +703,7 @@
     "@babel/types" "^7.20.0"
     bind-event-listener "^3.0.0"
 
-"@atlaskit/tooltip@^24.3.0", "@atlaskit/tooltip@^24.4.0", "@atlaskit/tooltip@^24.4.8":
+"@atlaskit/tooltip@^24.4.0", "@atlaskit/tooltip@^24.4.8":
   version "24.4.8"
   resolved "https://registry.yarnpkg.com/@atlaskit/tooltip/-/tooltip-24.4.8.tgz#5d680f99d5906d647ecb059f083257b8493b8b8b"
   integrity sha512-mHZrIFGc28ECBdOhw70pSD+0MyfrzGAEABei8tztXb9VuIEa3BNUPofvP1ZRZFGgOLDA1hFQoIxXdwpPyV9akg==
