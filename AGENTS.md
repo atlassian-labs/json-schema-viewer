@@ -31,36 +31,36 @@ Routes are `/start`, `/view/...` (with the source schema URL in `?url=`), and `/
 
 ## Setup and routine verification
 
-Use the Node version in `.nvmrc` (currently 16) and Yarn; `yarn.lock` is authoritative. A normal install runs `postinstall`, which generates the ignored `src/schema.ts` from the Draft 07 schema.
+Use the Node version in `.nvmrc` (currently 22) to run the code and Bun (version in `package.json` `packageManager`) as the package manager only; `bun.lock` is authoritative. Scripts still run under Node. The Lambda layer in `aws/witch/nodejs` deliberately stays on npm (`package-lock.json`), because `pack-witch` builds it with `npm ci --omit=dev`. A normal install runs `postinstall`, which generates the ignored `src/schema.ts` from the Draft 07 schema.
 
 ```sh
-yarn install --frozen-lockfile
-yarn lint
-yarn test
-yarn build-prod
+bun install --frozen-lockfile
+bun run lint
+bun run test
+bun run build-prod
 ```
 
-Use `yarn start` for the development server and `yarn storybook` for visual component work. Run targeted Jest tests with `yarn test -- <pattern>` when useful. CI runs the four commands above (with `yarn install --frozen-lockfile`).
+Use `bun run start` for the development server and `bun run storybook` for visual component work. Run targeted Jest tests with `bun run test <pattern>` when useful. CI runs the four commands above (with `bun install --frozen-lockfile`).
 
-`yarn build` removes `dist` before producing a production build; do not run it merely for inspection when an existing `dist` directory may matter. `build-and-upload`, `build-and-deploy`, `upload`, and the AWS packaging commands change external infrastructure or production content: do not run them without explicit user authorization.
+`bun run build` removes `dist` before producing a production build; do not run it merely for inspection when an existing `dist` directory may matter. `build-and-upload`, `build-and-deploy`, `upload`, and the AWS packaging commands change external infrastructure or production content: do not run them without explicit user authorization.
 
 ## Implementation conventions
 
-- Use TypeScript with `strict: true`; `yarn lint` is `tsc --noEmit`, not ESLint.
+- Use TypeScript with `strict: true`; `bun run lint` is `tsc --noEmit`, not ESLint.
 - Follow the local formatting: Prettier uses single quotes and a 100-character print width. Keep nearby file style when touching legacy code.
 - Components are mostly `React.FC`/`React.PureComponent` and co-locate their `styled-components` declarations. Avoid broad UI refactors when making a focused change.
 - Model schemas as `JsonSchema` (which can be a boolean) and narrow before accessing object fields. Resolve `$ref` values through the supplied `Lookup`; `InternalLookup` handles only internal `#` references, and external references are intentionally routed back through the viewer.
 - Preserve JSON Pointer/reference and URL behavior. Use `linkTo`, `linkToRoot`, `externalLinkTo`, and search-preserving link components rather than hand-building explorer links.
 - Keep example generation defensive: it tracks reference chains and intentionally omits optional recursive or unrenderable values. Add a focused test or Storybook case for changed schema semantics, especially references, boolean schemas, compositions (`allOf`/`anyOf`/`oneOf`/`not`), arrays, and read/write visibility.
 - New Markdown or rich-description behavior must preserve `rehypeSanitize` and its XSS test coverage. External links need `target="_blank"` with `rel="noopener noreferrer"`.
-- Do not hand-edit `src/schema.ts`; regenerate it with `yarn gen-schema` after changing `json-schema.draft-07.json`.
+- Do not hand-edit `src/schema.ts`; regenerate it with `bun run gen-schema` after changing `json-schema.draft-07.json`.
 
 ## Change-specific checks
 
-- UI/rendering changes: add or update the nearest Storybook story and inspect it with `yarn storybook` when practical.
+- UI/rendering changes: add or update the nearest Storybook story and inspect it with `bun run storybook` when practical.
 - Schema interpretation or example-generation changes: add Jest coverage when feasible, and exercise relevant fixture stories (`Type`, `SchemaExplorer`, or `SchemaView`).
 - Routing changes: verify deep links retain the `url` query parameter and correctly encode JSON Pointer fragments.
-- Webpack/CSP/Monaco changes: run `yarn build-prod`; the startup nonce and CSP configuration are security-sensitive.
+- Webpack/CSP/Monaco changes: run `bun run build-prod`; the startup nonce and CSP configuration are security-sensitive.
 - AWS/template changes: do not deploy as verification. Validate packaging only when requested and keep generated ZIPs/templates untracked.
 
 ## Repository hygiene

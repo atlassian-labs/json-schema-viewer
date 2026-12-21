@@ -5,6 +5,7 @@
   "author": "Robert Massaioli <robertmassaioli@gmail.com>",
   "license": "MIT",
   "private": true,
+  "packageManager": "bun@1.4.4",
   "resolutions": {
     "**/path-parse": "1.0.7",
     "**/yaml": "1.10.3",
@@ -124,7 +125,7 @@
     "start": "webpack serve -c webpack.dev.js",
     "lint": "tsc --noEmit",
     "test": "jest",
-    "postinstall": "npm run gen-schema",
+    "postinstall": "bun run gen-schema",
     "build-dev": "webpack -c webpack.dev.js",
     "build-prod": "webpack -c webpack.prod.js",
     "test:e2e": "run-s build-prod test:e2e:run",

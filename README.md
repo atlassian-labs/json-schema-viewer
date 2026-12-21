@@ -17,9 +17,9 @@ rendered beautifully, comprehensively and with examples describing the JSON you 
 
 To run this project locally:
 
-1. Run `yarn` to install the dependencies.
-1. (Optional, automatically runs on install) Run `yarn gen-schema` to generate source from schema.
-1. Run `yarn start` to start Webpack Dev server
+1. Run `bun install` to install the dependencies.
+1. (Optional, automatically runs on install) Run `bun run gen-schema` to generate source from schema.
+1. Run `bun run start` to start Webpack Dev server
 
 Now open: http://localhost:8080 to see the site and develop it live.
 
@@ -31,13 +31,13 @@ Routing mode is selected when the bundle is built:
 
 ``` shell
 # Default fragment routing
-yarn start
+bun run start
 
 # Use pathname routing for compatibility checks
-VIEW_PATH_ROUTING_MODE=path yarn start
+VIEW_PATH_ROUTING_MODE=path bun run start
 ```
 
-The same setting applies to `yarn build-prod` and deployment builds. If unset, it defaults to `fragment`. Either build accepts links from both modes and rewrites the address to its selected mode without reloading the page.
+The same setting applies to `bun run build-prod` and deployment builds. If unset, it defaults to `fragment`. Either build accepts links from both modes and rewrites the address to its selected mode without reloading the page.
 
 ## Deployment
 
@@ -45,14 +45,14 @@ To publish new SPA website resources to this AWS stack (this is the most common 
 
 ``` shell
 nix-shell -p awscli2
-yarn build-and-upload
+bun run build-and-upload
 ```
 
 To deploy this project in a way that updates the AWS Configuration via Cloud Formation:
 
 ``` shell
 nix-shell -p awscli2
-yarn build-and-deploy
+bun run build-and-deploy
 ```
 
 ## Documentation
