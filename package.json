@@ -116,7 +116,7 @@
     "storybook": "8.6.19",
     "style-loader": "^4.0.0",
     "typescript": "5.9.3",
-    "webpack": "5.111.1",
+    "webpack": "5.114.2",
     "webpack-cli": "7.3.3",
     "webpack-dev-server": "6.4.1",
     "webpack-merge": "5.10.0"
