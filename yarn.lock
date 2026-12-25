@@ -75,14 +75,14 @@
   dependencies:
     "@babel/runtime" "^7.0.0"
 
-"@atlaskit/atlassian-navigation@^6.4.18":
-  version "6.4.20"
-  resolved "https://registry.yarnpkg.com/@atlaskit/atlassian-navigation/-/atlassian-navigation-6.4.20.tgz#28b55c092fa76a4453ac77cebc6cf0a0f51dc4b4"
-  integrity sha512-q4pIgw7f2idcVFimt8s3S2bEIrd7sAHsrcX8Ap8lLovByJTARabGaInujVZl3ukEmhXoP3LrLgciamUHMElOuA==
+"@atlaskit/atlassian-navigation@^6.4.21":
+  version "6.4.21"
+  resolved "https://registry.yarnpkg.com/@atlaskit/atlassian-navigation/-/atlassian-navigation-6.4.21.tgz#c3edb74621d2befe422b676ffa79d3262dbf17b7"
+  integrity sha512-cmur5HQMdES8DQHQXJU7E7+YgMHqq9AHQz+/qyrk1ArBTdN2V3Xe7MpyBOuCH/2M8ugspFde3KEiGjKZea3A7A==
   dependencies:
     "@atlaskit/analytics-namespaced-context" "^8.2.0"
     "@atlaskit/button" "^25.8.0"
-    "@atlaskit/css" "1.1.12"
+    "@atlaskit/css" "1.1.13"
     "@atlaskit/ds-lib" "^9.0.0"
     "@atlaskit/icon" "^38.5.0"
     "@atlaskit/logo" "^23.4.0"
@@ -198,10 +198,10 @@
     "@atlaskit/tokens" "^20.15.0"
     "@babel/runtime" "^7.0.0"
 
-"@atlaskit/css@1.1.12", "@atlaskit/css@^1.1.0":
-  version "1.1.12"
-  resolved "https://registry.yarnpkg.com/@atlaskit/css/-/css-1.1.12.tgz#ebf03195eb3f954097d6f6f8ce414175eeb1930d"
-  integrity sha512-6Mx4wvhFU+eoOnXYzta5w/AzXWbY9ve64MaDxiZ8f5tp28IVDdTF5d7t7Gv3isCV3kpePuEUg0Gpu504BKeriQ==
+"@atlaskit/css@1.1.13", "@atlaskit/css@^1.1.0":
+  version "1.1.13"
+  resolved "https://registry.yarnpkg.com/@atlaskit/css/-/css-1.1.13.tgz#7c33ccd46160493dc6e1dcf374d5bbf76545d4b5"
+  integrity sha512-pKfDHcOLyCRCtvJ1eylUZQjjSKd1pxFgaOmzsVt69h3JErOvAvkyWrtm4rvDV4lSSHGJ1GmLfPA+CONK4PEctQ==
   dependencies:
     "@atlaskit/tokens" "^20.17.0"
     "@babel/runtime" "^7.0.0"
