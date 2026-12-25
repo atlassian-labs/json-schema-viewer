@@ -10331,10 +10331,10 @@ ts-dedent@^2.0.0:
   resolved "https://registry.yarnpkg.com/ts-dedent/-/ts-dedent-2.3.0.tgz#8fac36c7902b541c154ac13a27ac467997af11f8"
   integrity sha512-JfJeIHke7y2egdGGgRAvpCwYFUsHlM2gPcrVOxFkznt/4uzQ7HFmvE63iFHVLBJNDuyDOQgijDK/tXH/f6Msjg==
 
-ts-is-present@1.2.2:
-  version "1.2.2"
-  resolved "https://registry.yarnpkg.com/ts-is-present/-/ts-is-present-1.2.2.tgz#ba59b4a9d2bc22b99d1ba7f4af3d5eb320408d95"
-  integrity sha512-cA5MPLWGWYXvnlJb4TamUUx858HVHBsxxdy8l7jxODOLDyGYnQOllob2A2jyDghGa5iJHs2gzFNHvwGJ0ZfR8g==
+ts-is-present@1.2.3:
+  version "1.2.3"
+  resolved "https://registry.yarnpkg.com/ts-is-present/-/ts-is-present-1.2.3.tgz#ac068c7d2f62d0d3c9a5334c23e0e30800f4786c"
+  integrity sha512-k8n0wLFcEFLcgPsqAiRX8/zsG/eVpjKTqqiS865I3lW3EGHuL/qC5SBlpEwfKI+WsnWQWAjD/3krMIeQTjhKpA==
 
 tsconfig-paths@^4.2.0:
   version "4.2.0"
