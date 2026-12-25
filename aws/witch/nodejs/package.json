@@ -12,7 +12,7 @@
   "type": "commonjs",
   "private": true,
   "dependencies": {
-    "@aws-sdk/client-s3": "3.1190.0",
+    "@aws-sdk/client-s3": "3.1195.0",
     "mime-types": "3.0.2"
   }
 }
