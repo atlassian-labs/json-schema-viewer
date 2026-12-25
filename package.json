@@ -52,7 +52,7 @@
     "@atlaskit/empty-state": "^12.2.5",
     "@atlaskit/icon": "^38.3.0",
     "@atlaskit/logo": "^23.3.3",
-    "@atlaskit/lozenge": "^15.4.3",
+    "@atlaskit/lozenge": "^17.0.15",
     "@atlaskit/menu": "^11.2.0",
     "@atlaskit/popup": "^11.1.3",
     "@atlaskit/spinner": "^20.4.5",

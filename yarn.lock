@@ -231,15 +231,6 @@
     "@compiled/react" "^2.0.0"
     bind-event-listener "^3.0.0"
 
-"@atlaskit/ds-lib@^8.0.0":
-  version "8.0.1"
-  resolved "https://registry.yarnpkg.com/@atlaskit/ds-lib/-/ds-lib-8.0.1.tgz#5687ae91219b8540ecfef563a8836c045d47bf9c"
-  integrity sha512-kvuOp8D4CMMd82zK/BJztOKl18UZeZwpdWds5Mhy1FFhvHiMqFU0vzIcE4J5vL2Fz4UYPjkOce4bAFvBsYV8WQ==
-  dependencies:
-    "@babel/runtime" "^7.0.0"
-    bind-event-listener "^3.0.0"
-    tiny-invariant "^1.2.0"
-
 "@atlaskit/ds-lib@^9.0.0":
   version "9.0.1"
   resolved "https://registry.yarnpkg.com/@atlaskit/ds-lib/-/ds-lib-9.0.1.tgz#b27c0eb7056ddbd00a3b3953c67b9e081f312ada"
@@ -304,7 +295,7 @@
     "@babel/runtime" "^7.0.0"
     "@compiled/react" "^2.0.0"
 
-"@atlaskit/icon@^38.0.0", "@atlaskit/icon@^38.3.0", "@atlaskit/icon@^38.5.0":
+"@atlaskit/icon@^38.3.0", "@atlaskit/icon@^38.5.0":
   version "38.5.1"
   resolved "https://registry.yarnpkg.com/@atlaskit/icon/-/icon-38.5.1.tgz#520cc5a942e01547a05fc257dc15651a95363030"
   integrity sha512-w4fexsr6wZnjBppLRZKlUh1QgnWexHFz52fvh65Ghh/V6qDN7jFcx0dwI6AgOLSgGSmmRFf2ZYwogsZA9xd88w==
@@ -315,7 +306,7 @@
     "@babel/runtime" "^7.0.0"
     "@compiled/react" "^2.0.0"
 
-"@atlaskit/interaction-context@^4.1.0", "@atlaskit/interaction-context@^4.3.0":
+"@atlaskit/interaction-context@^4.3.0":
   version "4.3.1"
   resolved "https://registry.yarnpkg.com/@atlaskit/interaction-context/-/interaction-context-4.3.1.tgz#3ec80977321b1957e5436a692ab1a99a855fbeca"
   integrity sha512-lIq+8FyEOZbBvOZpMRj2FOloAFK+kCQQKOBfgiAl2J/fqpCZthCAj9J+xswaAhXzI3rXP+2PRbdVgiXyZzDSVQ==
@@ -346,24 +337,25 @@
     "@babel/runtime" "^7.0.0"
     "@compiled/react" "^2.0.0"
 
-"@atlaskit/lozenge@^15.4.3":
-  version "15.4.6"
-  resolved "https://registry.yarnpkg.com/@atlaskit/lozenge/-/lozenge-15.4.6.tgz#e9014ee34eedecac6c8f3617d38acf639cb5f679"
-  integrity sha512-WZls2l1eu1aF0aufTr+u1YoCv4CxdBWZbo6Biv5MX/ee8ppMpqKuqXv+hMPG4E6IzCdt0wtht8nCayRAXkKYkA==
+"@atlaskit/lozenge@^17.0.15":
+  version "17.0.15"
+  resolved "https://registry.yarnpkg.com/@atlaskit/lozenge/-/lozenge-17.0.15.tgz#2358e9ad4c41d810dbede7e1b125b3ee080dc6a9"
+  integrity sha512-wCVCMgUNGH50B6VJ6b6bJ9jX3JazDDsL6gUxszPMK1RdOrg98bPlKAAEwGXULwYq110iuiQXOhI1ZOtlY4eH5Q==
   dependencies:
-    "@atlaskit/analytics-next" "^12.5.0"
+    "@atlaskit/analytics-next" "^12.6.0"
     "@atlaskit/badge" "^22.0.0"
     "@atlaskit/css" "^1.1.0"
-    "@atlaskit/ds-lib" "^8.0.0"
-    "@atlaskit/icon" "^38.0.0"
-    "@atlaskit/motion" "^9.0.0"
+    "@atlaskit/ds-lib" "^9.0.0"
+    "@atlaskit/icon" "^38.5.0"
+    "@atlaskit/motion" "^10.0.0"
     "@atlaskit/platform-feature-flags" "^2.2.0"
-    "@atlaskit/primitives" "^22.5.0"
+    "@atlaskit/popup" "^11.1.0"
+    "@atlaskit/primitives" "^23.1.0"
     "@atlaskit/react-compiler-gating" "^0.2.0"
     "@atlaskit/spinner" "^20.4.0"
-    "@atlaskit/tokens" "^20.0.0"
+    "@atlaskit/tokens" "^20.16.0"
     "@babel/runtime" "^7.0.0"
-    "@compiled/react" "^1.0.2"
+    "@compiled/react" "^2.0.0"
 
 "@atlaskit/menu@^11.2.0":
   version "11.2.1"
@@ -393,21 +385,6 @@
     "@atlaskit/tokens" "^20.15.0"
     "@babel/runtime" "^7.0.0"
     "@compiled/react" "^2.0.0"
-    bind-event-listener "^3.0.0"
-
-"@atlaskit/motion@^9.0.0":
-  version "9.6.1"
-  resolved "https://registry.yarnpkg.com/@atlaskit/motion/-/motion-9.6.1.tgz#6842992c86a214788a746bc656af14dbb8fb4ec9"
-  integrity sha512-vmh6TyE+sJ/IJS/cIQst4WoDOXWq2QgYU3eNiD+HbL51ZjpjJOTHZzd7uXHezZ4vl7g/8i7rdlk9o3T/j2fJZw==
-  dependencies:
-    "@atlaskit/browser-apis" "^1.2.0"
-    "@atlaskit/css" "^1.1.0"
-    "@atlaskit/ds-lib" "^8.0.0"
-    "@atlaskit/platform-feature-flags" "^2.2.0"
-    "@atlaskit/react-compiler-gating" "^0.2.0"
-    "@atlaskit/tokens" "^20.9.0"
-    "@babel/runtime" "^7.0.0"
-    "@compiled/react" "^1.0.2"
     bind-event-listener "^3.0.0"
 
 "@atlaskit/platform-feature-flags@^2.2.0":
@@ -478,30 +455,10 @@
     bind-event-listener "^3.0.0"
     raf-schd "^4.0.3"
 
-"@atlaskit/primitives@^22.5.0":
-  version "22.9.0"
-  resolved "https://registry.yarnpkg.com/@atlaskit/primitives/-/primitives-22.9.0.tgz#f9669a99091d49a0a5e792ea9200bd17e61d6496"
-  integrity sha512-tvx99sQCDmcgY7FSqouPW54flhWKr3NQPper7B1qUglYg08Veu9Ox4li1ZWLfFiSMTRuVmeqObuPcHhSCrk6dA==
-  dependencies:
-    "@atlaskit/analytics-next" "^12.6.0"
-    "@atlaskit/app-provider" "^8.3.0"
-    "@atlaskit/css" "^1.1.0"
-    "@atlaskit/ds-lib" "^9.0.0"
-    "@atlaskit/interaction-context" "^4.1.0"
-    "@atlaskit/react-compiler-gating" "^0.2.0"
-    "@atlaskit/tokens" "^20.15.0"
-    "@atlaskit/visually-hidden" "^4.4.0"
-    "@babel/runtime" "^7.0.0"
-    "@compiled/react" "^2.0.0"
-    "@emotion/react" "^11.7.1"
-    "@emotion/serialize" "^1.1.0"
-    bind-event-listener "^3.0.0"
-    tiny-invariant "^1.2.0"
-
-"@atlaskit/primitives@^23.0.0", "@atlaskit/primitives@^23.2.0":
-  version "23.2.0"
-  resolved "https://registry.yarnpkg.com/@atlaskit/primitives/-/primitives-23.2.0.tgz#7f41dc3dc5e0694ca190260c912ebc83c06b77f7"
-  integrity sha512-zHWeqYm2ED7PFOysYcbx5ulKpgqN/zI3DtAdwILmzFRXjH/g9xGg4u1jJypF4QNYkKtiL/4s0uMzDfBIVodyUg==
+"@atlaskit/primitives@^23.0.0", "@atlaskit/primitives@^23.1.0", "@atlaskit/primitives@^23.2.0":
+  version "23.2.3"
+  resolved "https://registry.yarnpkg.com/@atlaskit/primitives/-/primitives-23.2.3.tgz#c2a5a78932bc12d30169bd1647457e510c50c444"
+  integrity sha512-0fu2vAIxhXevzfDETvOaZ22TiFM7KokgrSXakCY4h6bY0uzCZ9mFkfuKPjrwkbzGNjZMzx8kSKeqj4Sr6A+lEA==
   dependencies:
     "@atlaskit/analytics-next" "^12.6.0"
     "@atlaskit/app-provider" "^8.3.0"
@@ -513,7 +470,7 @@
     "@atlaskit/tokens" "^20.17.0"
     "@atlaskit/visually-hidden" "^4.4.0"
     "@babel/runtime" "^7.0.0"
-    "@compiled/react" "^2.0.0"
+    "@compiled/react" "^2.0.1"
     "@emotion/react" "^11.7.1"
     "@emotion/serialize" "^1.1.0"
     bind-event-listener "^3.0.0"
@@ -617,7 +574,7 @@
     "@compiled/react" "^1.0.2"
     bind-event-listener "^3.0.0"
 
-"@atlaskit/tokens@^20.0.0", "@atlaskit/tokens@^20.11.0", "@atlaskit/tokens@^20.15.0", "@atlaskit/tokens@^20.16.0", "@atlaskit/tokens@^20.17.0", "@atlaskit/tokens@^20.9.0":
+"@atlaskit/tokens@^20.0.0", "@atlaskit/tokens@^20.11.0", "@atlaskit/tokens@^20.15.0", "@atlaskit/tokens@^20.16.0", "@atlaskit/tokens@^20.17.0":
   version "20.17.0"
   resolved "https://registry.yarnpkg.com/@atlaskit/tokens/-/tokens-20.17.0.tgz#63e0fe9f66a9928f7f587044e00996d87e74d522"
   integrity sha512-LoccUus5kgxPVmvJhTGqm6tmkQ5A4L2m2yOUFWn+g10HTIQaR9/KA3sy42J9XbVi5DAg+Y7hl2Pl16PEIziuyA==
@@ -1770,12 +1727,12 @@
   dependencies:
     csstype "^3.2.3"
 
-"@compiled/react@^2.0.0":
-  version "2.0.0"
-  resolved "https://registry.yarnpkg.com/@compiled/react/-/react-2.0.0.tgz#98ccfd0f5cdb27dd56be734ffd80c94dc0226996"
-  integrity sha512-dYLzz9K1tlDklC9/00c0b0HdyL3JPYyW42CwiPPrufS083ZKd6kgq6wfyh6M2VvsoVVQWl+e1Zag4qS+lO2yYA==
+"@compiled/react@^2.0.0", "@compiled/react@^2.0.1":
+  version "2.1.0"
+  resolved "https://registry.yarnpkg.com/@compiled/react/-/react-2.1.0.tgz#57ee75a820e0b6650000936d619cf13e01fd5e4f"
+  integrity sha512-sdCpcMVZhiQKjz1RHMUY2sbMJUZkh3tawtA/y5Lnw060Hhxdjn8xJc3Vz9CFSOdPCG46t+6kKM3BjhY4JnM84g==
   dependencies:
-    csstype "^3.2.3"
+    csstype "^3.2.4"
 
 "@compiled/utils@^0.8.0":
   version "0.8.0"
@@ -5105,7 +5062,7 @@ csstype@3.2.3:
   resolved "https://registry.yarnpkg.com/csstype/-/csstype-3.2.3.tgz#ec48c0f3e993e50648c86da559e2610995cf989a"
   integrity sha512-z1HGKcYy2xA8AGQfwrn0PAy+PB7X/GSj3UVJW9qKyn43xWa+gl5nXmU4qqLMRzWVLFC8KusUX8T/0kCiOYpAIQ==
 
-csstype@^3.0.2, csstype@^3.2.2, csstype@^3.2.3:
+csstype@^3.0.2, csstype@^3.2.2, csstype@^3.2.3, csstype@^3.2.4:
   version "3.2.4"
   resolved "https://registry.yarnpkg.com/csstype/-/csstype-3.2.4.tgz#e3c565add00793c36f089cc14b70d04d784daa19"
   integrity sha512-PoKaoPzQapnEoqUSnHx1u6W6ku8CVEgKsnpmmzU3m1nwkidpPBQ8V/Zq2+bWNrsOKoKLwTGdbx6xF7BXP1zLVQ==
