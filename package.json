@@ -91,7 +91,7 @@
     "@storybook/addon-links": "8.6.19",
     "@storybook/cli": "11.1.0",
     "@storybook/react-webpack5": "8.6.19",
-    "@storybook/test": "8.6.19",
+    "@storybook/test": "8.6.20",
     "@testing-library/dom": "10.4.2",
     "@testing-library/jest-dom": "8.0.0",
     "@testing-library/react": "16.3.3",
