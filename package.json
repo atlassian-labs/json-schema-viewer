@@ -149,5 +149,9 @@
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "gen-schema": "json2ts json-schema.draft-07.json > src/schema.ts"
+  },
+  "overrides": {
+    "css-select": "7.0.0",
+    "htmlparser2": "12.0.0"
   }
 }
