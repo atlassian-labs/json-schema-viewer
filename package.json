@@ -88,7 +88,7 @@
     "@playwright/test": "1.65.2",
     "@storybook/addon-actions": "9.0.8",
     "@storybook/addon-essentials": "8.6.19",
-    "@storybook/addon-links": "8.6.19",
+    "@storybook/addon-links": "11.1.0",
     "@storybook/cli": "11.1.0",
     "@storybook/react-webpack5": "8.6.19",
     "@storybook/test": "8.6.19",
